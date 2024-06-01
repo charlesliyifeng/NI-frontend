@@ -2,6 +2,8 @@
 
 This is the frontend of Natural Intelligence.
 
+The frontend is deployed at: https://665b2446ff903700085d2f1b--natural-intelligence.netlify.app/
+
 ## Getting Started
 
 ### Running the app
