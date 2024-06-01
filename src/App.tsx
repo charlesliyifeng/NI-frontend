@@ -1,0 +1,67 @@
+import UserContext from "./contexts/UserContext";
+import { User, newUser } from "./types/User";
+import Home from "./pages/Home";
+import Forum from "./pages/Forum";
+import Solution from "./pages/Solution";
+import SignIn from "./pages/SignIn";
+import SignUp from "./pages/SignUp";
+import Profile from "./pages/Profile";
+import ForumPageLayout from "./templates/ForumPageLayout";
+import { getCurrentUser } from "./lib/api/user";
+
+import { blue, orange } from "@mui/material/colors";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { createBrowserRouter, RouterProvider, Route, createRoutesFromElements } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+
+const theme = createTheme({
+    palette: {
+        primary: blue,
+        secondary: orange,
+    },
+});
+
+const App: React.FC = () => {
+    const [user, setUser] = useState<User>(newUser());
+
+    useEffect(() => {
+        // check if user is already signed in
+        const loadUser = async () => {
+            try {
+                const user = await getCurrentUser();
+                setUser(user);
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        loadUser();
+    }, []);
+
+    const router = createBrowserRouter(
+        createRoutesFromElements(
+            <Route path="/">
+                <Route index element={<Home />} />
+                <Route path="signin" element={<SignIn />} />
+                <Route path="signup" element={<SignUp />} />
+                <Route path="profile" element={<Profile />} />
+                <Route path="forum" element={<ForumPageLayout />}>
+                    <Route index element={<Forum />} />
+                </Route>
+                <Route path="solution" element={<Solution />} />
+            </Route>,
+        ),
+    );
+
+    return (
+        <div className="App">
+            <ThemeProvider theme={theme}>
+                <UserContext.Provider value={{ user, setUser }}>
+                    <RouterProvider router={router} />
+                </UserContext.Provider>
+            </ThemeProvider>
+        </div>
+    );
+};
+
+export default App;

@@ -1,0 +1,34 @@
+/* eslint @typescript-eslint/no-explicit-any: 0 */
+
+import Serializer from "./Serializer";
+import { Question } from "../../types/Question";
+import { newUser } from "../../types/User";
+
+class QuestionSerializer extends Serializer<Question> {
+    public serialize(question: Question) {
+        return {
+            title: question.title,
+            body: question.body,
+        };
+    }
+
+    public deserialize(data: any): Question {
+        return {
+            id: data.id,
+            title: data.title,
+            body: data.body,
+            author: newUser(data.user.id, data.user.username),
+            createdAt: data.timestamp,
+            updatedAt: data.updated,
+            votes: 0,
+            userVote: 0,
+            answersCount: data.answers_count,
+            accepted: data.accepted_answer,
+            views: 0,
+            tags: [],
+            comments: [],
+        };
+    }
+}
+
+export default QuestionSerializer;
