@@ -1,7 +1,7 @@
 import { TokenManager } from "../helpers/TokenManager";
 import axios from "axios";
 
-const BACKEND_URL = "http://localhost:8000/";
+const BACKEND_URL = "https://natural-intelligence-natural-intelligence-f5f122e7.koyeb.app/";
 
 const api = axios.create({
     baseURL: BACKEND_URL,
