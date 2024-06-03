@@ -1,11 +1,9 @@
-import { mainListItems, secondaryListItems } from "./listItems";
+import { ListItems } from "./ListItems";
 import { styled } from "@mui/material/styles";
 import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import List from "@mui/material/List";
 import Divider from "@mui/material/Divider";
-// eslint-disable-next-line
 import MuiDrawer, { DrawerProps } from "@mui/material/Drawer";
 import React from "react";
 
@@ -62,11 +60,7 @@ const SideBar: React.FC<SideBarProps> = ({ toggleDrawer, open, drawerWidth }) =>
                 </IconButton>
             </Toolbar>
             <Divider />
-            <List component="nav">
-                {mainListItems}
-                <Divider sx={{ my: 1 }} />
-                {secondaryListItems}
-            </List>
+            <ListItems />
         </Drawer>
     );
 };

@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
@@ -7,62 +8,43 @@ import Home from "@mui/icons-material/Home";
 import TagIcon from "@mui/icons-material/Tag";
 import AssistantIcon from "@mui/icons-material/Assistant";
 import LayersIcon from "@mui/icons-material/Layers";
-import AssignmentIcon from "@mui/icons-material/Assignment";
+import List from "@mui/material/List";
 
-export const mainListItems = (
-    <React.Fragment>
-        <ListItemButton href="/">
-            <ListItemIcon>
-                <Home />
-            </ListItemIcon>
-            <ListItemText primary="Home" />
-        </ListItemButton>
-        <ListItemButton href="/forum">
-            <ListItemIcon>
-                <DashboardIcon />
-            </ListItemIcon>
-            <ListItemText primary="Forum" />
-        </ListItemButton>
-        <ListItemButton href="/tags">
-            <ListItemIcon>
-                <TagIcon />
-            </ListItemIcon>
-            <ListItemText primary="Tags" />
-        </ListItemButton>
-        <ListItemButton href="/solution">
-            <ListItemIcon>
-                <AssistantIcon />
-            </ListItemIcon>
-            <ListItemText primary="Ask AI" />
-        </ListItemButton>
-        <ListItemButton>
-            <ListItemIcon>
-                <LayersIcon />
-            </ListItemIcon>
-            <ListItemText primary="TBD" />
-        </ListItemButton>
-    </React.Fragment>
-);
+export const ListItems: React.FC = () => {
+    const navigate = useNavigate();
 
-export const secondaryListItems = (
-    <React.Fragment>
-        <ListItemButton>
-            <ListItemIcon>
-                <AssignmentIcon />
-            </ListItemIcon>
-            <ListItemText primary="TBD" />
-        </ListItemButton>
-        <ListItemButton>
-            <ListItemIcon>
-                <AssignmentIcon />
-            </ListItemIcon>
-            <ListItemText primary="TBD" />
-        </ListItemButton>
-        <ListItemButton>
-            <ListItemIcon>
-                <AssignmentIcon />
-            </ListItemIcon>
-            <ListItemText primary="TBD" />
-        </ListItemButton>
-    </React.Fragment>
-);
+    return (
+        <List component="nav">
+            <ListItemButton onClick={() => navigate("/")}>
+                <ListItemIcon>
+                    <Home />
+                </ListItemIcon>
+                <ListItemText primary="Home" />
+            </ListItemButton>
+            <ListItemButton onClick={() => navigate("/forum")}>
+                <ListItemIcon>
+                    <DashboardIcon />
+                </ListItemIcon>
+                <ListItemText primary="Forum" />
+            </ListItemButton>
+            <ListItemButton onClick={() => navigate("/tags")}>
+                <ListItemIcon>
+                    <TagIcon />
+                </ListItemIcon>
+                <ListItemText primary="Tags" />
+            </ListItemButton>
+            <ListItemButton onClick={() => navigate("/solution")}>
+                <ListItemIcon>
+                    <AssistantIcon />
+                </ListItemIcon>
+                <ListItemText primary="Ask AI" />
+            </ListItemButton>
+            <ListItemButton>
+                <ListItemIcon>
+                    <LayersIcon />
+                </ListItemIcon>
+                <ListItemText primary="TBD" />
+            </ListItemButton>
+        </List>
+    );
+};
