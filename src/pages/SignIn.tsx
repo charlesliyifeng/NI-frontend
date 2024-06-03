@@ -1,7 +1,7 @@
 import UserContext from "../contexts/UserContext";
 import { signinUser } from "../lib/api/user";
 import React, { useState, useContext } from "react";
-import { Box, Button, Stack, TextField, Typography } from "@mui/material";
+import { Box, Button, Stack, TextField, Typography, Checkbox, FormControlLabel } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
@@ -13,16 +13,15 @@ const SignIn: React.FC = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [rememberMe, setRememberMe] = useState(false);
 
     const handleSignIn = async () => {
         try {
-            const user = await signinUser({ email, password });
+            const user = await signinUser({ email, password }, rememberMe);
             setUser(user);
             navigate("/");
         } catch (err) {
             console.log(err);
-
-            // TODO: add custom error messages
             setError("Failed to sign in, please try again.");
         }
     };
@@ -80,9 +79,17 @@ const SignIn: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
+                <FormControlLabel
+                    control={
+                        <Checkbox
+                            checked={rememberMe}
+                            onChange={(e) => setRememberMe(e.target.checked)}
+                            color="primary"
+                        />
+                    }
+                    label="remember Me"
+                />
             </Stack>
-            {/* TODO: add remember me checkbox */}
-            {/* TODO: add forgot password link */}
             <Button
                 size="medium"
                 variant="contained"
