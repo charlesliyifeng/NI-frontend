@@ -58,15 +58,22 @@ type UserAvatarProps = {
 const UserAvatar: React.FC<UserAvatarProps> = ({ user, size }) => {
     const navigate = useNavigate();
 
-    function handleAvatarClick() {
-        /*
+    function handleAvatarClick(event: React.MouseEvent<HTMLDivElement, MouseEvent>) {
+        event.preventDefault();
+        event.stopPropagation();
         navigate(`/user/${user.id}`);
-        */
-        navigate(`/profile`);
     }
 
     // get initial of name
-    return <Avatar {...stringAvatar(user.username, size)} onClick={handleAvatarClick} />;
+    return (
+        <Avatar
+            {...stringAvatar(user.username, size)}
+            onClick={handleAvatarClick}
+            onMouseDown={(e) => {
+                e.stopPropagation();
+            }}
+        />
+    );
 };
 
 export default UserAvatar;

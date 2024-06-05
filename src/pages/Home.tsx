@@ -74,7 +74,7 @@ const Home: React.FC = () => {
                             variant="outlined"
                             color="primary"
                             endIcon={<AppRegistrationIcon />}
-                            onClick={() => navigate("/profile")}
+                            onClick={() => navigate(`/user/${user.id}`)}
                         >
                             My Profile
                         </Button>

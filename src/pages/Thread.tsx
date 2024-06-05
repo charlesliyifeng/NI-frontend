@@ -1,9 +1,14 @@
 import { testQuestions, testAnswers } from "./testData";
+import { Question } from "../types/Question";
+import { Answer } from "../types/Answer";
 import QuestionDetails from "../components/thread/QuestionDetails";
 import YourAnswer from "../components/thread/YourAnswer";
 import AnswersList from "../components/thread/AnswersList";
+import { getIdParam } from "../lib/helpers/helper";
+import { getQuestion } from "../lib/api/question";
+import { getAnswers } from "../lib/api/answer";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Container, Grid, Toolbar } from "@mui/material";
 
 const Thread: React.FC = () => {
@@ -14,8 +19,28 @@ const Thread: React.FC = () => {
         - AnswersList (including AI answer)
     */
 
-    const question = testQuestions[0];
-    const answers = testAnswers;
+    const id = getIdParam();
+    const [question, setQuestion] = useState<Question>(testQuestions[0]);
+    const [answers, setAnswers] = useState<Answer[]>(testAnswers);
+
+    useEffect(() => {
+        const fetchAnswers = async () => {
+            try {
+                const q = await getQuestion(id);
+                setQuestion(q);
+                const response = await getAnswers(q.id);
+                setAnswers(response);
+            } catch (error) {
+                // Handle error
+            }
+        };
+
+        fetchAnswers();
+    }, []);
+
+    if (question === undefined || answers === undefined) {
+        return <div></div>;
+    }
 
     return (
         <Box

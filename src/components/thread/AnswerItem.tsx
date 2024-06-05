@@ -1,5 +1,6 @@
 import { Answer } from "../../types/Answer";
 import UserAvatar from "../generic/UserAvatar";
+import UserName from "../generic/UserName";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -27,7 +28,7 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
                         <MoreVertIcon />
                     </IconButton>
                 }
-                title={author.username}
+                title={<UserName user={author} />}
                 subheader={answer.createdAt}
                 sx={{ textAlign: "left", paddingBottom: 0 }}
             />

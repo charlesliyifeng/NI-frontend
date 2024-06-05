@@ -27,7 +27,7 @@ const Forum: React.FC = () => {
                 const response = await getQuestions();
                 setQuestions(response);
             } catch (error) {
-                // Handle error or redirect to login
+                // Handle error
             }
         };
 

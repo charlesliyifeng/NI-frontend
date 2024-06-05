@@ -2,6 +2,7 @@ import { Question } from "../../types/Question";
 import UserAvatar from "../generic/UserAvatar";
 import IconText from "../generic/IconText";
 import TagDisplay from "../generic/TagDisplay";
+import UserName from "../generic/UserName";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -31,7 +32,7 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
                         <MoreVertIcon />
                     </IconButton>
                 }
-                title={author.username}
+                title={<UserName user={author} />}
                 subheader={question.createdAt}
                 sx={{ textAlign: "left", paddingBottom: 0 }}
             />
