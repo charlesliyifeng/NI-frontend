@@ -29,7 +29,7 @@ function validateEmail(email: string): boolean {
 }
 
 // Note: replace any with actual type
-// eslint-ignore-next-line
+// eslint-disable-next-line
 function validateInput(params: any, confirmPassword: string): boolean {
     // validate input
     if (!(params.email && params.password && params.name)) {

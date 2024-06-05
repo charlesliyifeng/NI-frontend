@@ -65,7 +65,7 @@ const Forum: React.FC = () => {
                     <Grid item xs={12}>
                         <QuestionsList questions={questions} />
                     </Grid>
-                    
+
                     {/* Pagination */}
                     <Grid item xs={12}>
                         {/* Pagination */}
