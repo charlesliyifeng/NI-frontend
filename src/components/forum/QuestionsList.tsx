@@ -1,4 +1,4 @@
-import QuestionCard from "./QuestionCard";
+import QuestionItem from "./QuestionItem";
 import { Question } from "../../types/Question";
 
 import Typography from "@mui/material/Typography";
@@ -21,7 +21,7 @@ const QuestionsList: React.FC<QuestionsListProps> = ({ questions }) => {
     return (
         <Stack direction={"column"} spacing={3}>
             {questions.map((question) => (
-                <QuestionCard question={question} key={question.id} />
+                <QuestionItem question={question} key={question.id} />
             ))}
         </Stack>
     );

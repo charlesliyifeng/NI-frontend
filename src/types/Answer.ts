@@ -2,8 +2,8 @@ import { Comment } from "./Comment";
 import { User, newUser } from "./User";
 
 export type Answer = {
-    answerID: number;
-    questionID: number;
+    id: number;
+    questionId: number;
     body: string;
     author: User;
     createdAt: string;
@@ -14,12 +14,12 @@ export type Answer = {
     comments: Comment[];
 };
 
-export function newAnswer(author = -1, questionID = -1, body = ""): Answer {
+export function newAnswer(author = newUser(), questionId = -1, body = ""): Answer {
     const ans: Answer = {
-        answerID: -1,
-        questionID: questionID,
+        id: -1,
+        questionId: questionId,
         body: body,
-        author: newUser(author),
+        author: author,
         createdAt: "",
         updatedAt: "",
         votes: 0,

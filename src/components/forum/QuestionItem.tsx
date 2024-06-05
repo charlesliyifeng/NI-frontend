@@ -17,11 +17,11 @@ import ChatIcon from "@mui/icons-material/Chat";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import React from "react";
 
-interface QuestionCardProps {
+interface QuestionItemProps {
     question: Question;
 }
 
-const QuestionCard: React.FC<QuestionCardProps> = ({ question }) => {
+const QuestionItem: React.FC<QuestionItemProps> = ({ question }) => {
     const author = question.author;
 
     return (
@@ -49,7 +49,10 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question }) => {
                 {/* votes, answers, views */}
                 <Stack direction={"row"} spacing={3} color={"dimgray"} p={1}>
                     <IconText icon={<RecommendIcon />} text={question.votes.toString()} />
-                    <IconText icon={<ChatIcon />} text={question.answersCount.toString()} />
+                    <IconText
+                        icon={<ChatIcon color={question.accepted ? "success" : "inherit"} />}
+                        text={question.answersCount.toString()}
+                    />
                     <IconText icon={<BarChartIcon />} text={formatViews(question.views)} />
                 </Stack>
             </CardActions>
@@ -57,4 +60,4 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question }) => {
     );
 };
 
-export default QuestionCard;
+export default QuestionItem;
