@@ -10,7 +10,7 @@ import AssistantIcon from "@mui/icons-material/Assistant";
 import LayersIcon from "@mui/icons-material/Layers";
 import List from "@mui/material/List";
 
-export const ListItems: React.FC = () => {
+export const SideBarItems: React.FC = () => {
     const navigate = useNavigate();
 
     return (
