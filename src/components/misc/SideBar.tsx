@@ -1,4 +1,4 @@
-import { ListItems } from "./ListItems";
+import { SideBarItems } from "./SideBarItems";
 import { styled } from "@mui/material/styles";
 import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
@@ -60,7 +60,7 @@ const SideBar: React.FC<SideBarProps> = ({ toggleDrawer, open, drawerWidth }) =>
                 </IconButton>
             </Toolbar>
             <Divider />
-            <ListItems />
+            <SideBarItems />
         </Drawer>
     );
 };
