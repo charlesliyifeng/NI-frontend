@@ -1,4 +1,3 @@
-import { testQuestions, testAnswers } from "./testData";
 import { Question } from "../types/Question";
 import { Answer } from "../types/Answer";
 import QuestionDetails from "../components/thread/QuestionDetails";
@@ -20,8 +19,8 @@ const Thread: React.FC = () => {
     */
 
     const id = getIdParam();
-    const [question, setQuestion] = useState<Question>(testQuestions[0]);
-    const [answers, setAnswers] = useState<Answer[]>(testAnswers);
+    const [question, setQuestion] = useState<Question>();
+    const [answers, setAnswers] = useState<Answer[]>();
 
     useEffect(() => {
         const fetchAnswers = async () => {
