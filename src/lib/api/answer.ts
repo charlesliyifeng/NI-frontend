@@ -9,3 +9,9 @@ export async function getAnswers(questionId: number): Promise<Answer[]> {
     const response = await api.get(`NI-api/question/${questionId}/answers`);
     return serializer.deserializeList(response.data);
 }
+
+// create an answer
+export async function createAnswer(answer: Answer): Promise<boolean> {
+    const response = await api.post(`NI-api/question/${answer.questionId}/answers`, serializer.serialize(answer));
+    return response.status === 201;
+}

@@ -1,13 +1,14 @@
 import { Question } from "../types/Question";
-import { Answer } from "../types/Answer";
+import { Answer, newAnswer } from "../types/Answer";
 import QuestionDetails from "../components/thread/QuestionDetails";
 import YourAnswer from "../components/thread/YourAnswer";
 import AnswersList from "../components/thread/AnswersList";
 import { getIdParam } from "../lib/helpers/helper";
 import { getQuestion } from "../lib/api/question";
-import { getAnswers } from "../lib/api/answer";
+import { createAnswer, getAnswers } from "../lib/api/answer";
+import UserContext from "../contexts/UserContext";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { Box, Container, Grid, Toolbar } from "@mui/material";
 
 const Thread: React.FC = () => {
@@ -21,6 +22,9 @@ const Thread: React.FC = () => {
     const id = getIdParam();
     const [question, setQuestion] = useState<Question>();
     const [answers, setAnswers] = useState<Answer[]>();
+
+    // get current user from context
+    const { user } = useContext(UserContext);
 
     useEffect(() => {
         const fetchAnswers = async () => {
@@ -36,6 +40,22 @@ const Thread: React.FC = () => {
 
         fetchAnswers();
     }, []);
+
+    function handleAnswerSubmit(body: string) {
+        const ans = newAnswer(user, question!.id, body);
+
+        // Submit answer through api
+        createAnswer(ans).then((response) => {
+            if (response) {
+                // Update answers list
+                getAnswers(question!.id).then((response) => {
+                    setAnswers(response);
+                });
+            } else {
+                // Handle error
+            }
+        });
+    }
 
     if (question === undefined || answers === undefined) {
         return <div></div>;
@@ -62,7 +82,7 @@ const Thread: React.FC = () => {
 
                     {/* Your answer */}
                     <Grid item xs={12}>
-                        <YourAnswer />
+                        <YourAnswer onAnswerSubmit={handleAnswerSubmit} />
                     </Grid>
 
                     {/* Answers List */}
