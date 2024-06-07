@@ -3,35 +3,64 @@ import UserAvatar from "../generic/UserAvatar";
 import IconText from "../generic/IconText";
 import TagDisplay from "../generic/TagDisplay";
 import UserName from "../generic/UserName";
+import BasicMenu from "../generic/BasicMenu";
+import { deleteQuestion } from "../../lib/api/question";
+import UserContext from "../../contexts/UserContext";
+import { Dictionary } from "../../lib/util/structs";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
-import IconButton from "@mui/material/IconButton";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import Divider from "@mui/material/Divider";
 import ChatIcon from "@mui/icons-material/Chat";
-import React from "react";
+import React, { useContext } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface QuestionDetailsProps {
     question: Question;
 }
 
 const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
+    const navigate = useNavigate();
+    const { user } = useContext(UserContext);
     const author = question.author;
+
+    function handleEdit() {
+        console.log("Edit");
+    }
+
+    function handleDelete() {
+        deleteQuestion(question.id)
+            .then((res) => {
+                if (res) {
+                    console.log("Deleted");
+                    navigate("/forum");
+                } else {
+                    console.log("Failed to delete");
+                }
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+    }
+
+    const options: Dictionary<() => void> =
+        user.id === author.id
+            ? {
+                  Save: () => console.log("Save"),
+                  Edit: handleEdit,
+                  Delete: handleDelete,
+              }
+            : { Save: () => console.log("Save") };
 
     return (
         <Card sx={{ display: "grid" }}>
             <CardHeader
                 avatar={<UserAvatar user={author} size={20} />}
-                action={
-                    <IconButton aria-label="settings">
-                        <MoreVertIcon />
-                    </IconButton>
-                }
+                action={<BasicMenu options={options} />}
                 title={<UserName user={author} />}
                 subheader={question.createdAt}
                 sx={{ textAlign: "left", paddingBottom: 0 }}

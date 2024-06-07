@@ -1,16 +1,18 @@
 import { Answer } from "../../types/Answer";
 import UserAvatar from "../generic/UserAvatar";
 import UserName from "../generic/UserName";
+import BasicMenu from "../generic/BasicMenu";
+import { deleteAnswer } from "../../lib/api/answer";
+import { Dictionary } from "../../lib/util/structs";
+import UserContext from "../../contexts/UserContext";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
-import IconButton from "@mui/material/IconButton";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
-import React from "react";
+import React, { useContext } from "react";
 
 interface AnswerItemProps {
     answer: Answer;
@@ -18,16 +20,41 @@ interface AnswerItemProps {
 
 const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
     const author = answer.author;
+    const { user } = useContext(UserContext);
+
+    function handleEdit() {
+        console.log("Edit");
+    }
+
+    function handleDelete() {
+        deleteAnswer(answer.id)
+            .then((res) => {
+                if (res) {
+                    console.log("Deleted");
+                    window.location.reload();
+                } else {
+                    console.log("Failed to delete");
+                }
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+    }
+
+    const options: Dictionary<() => void> =
+        user.id === author.id
+            ? {
+                  Save: () => console.log("Save"),
+                  Edit: handleEdit,
+                  Delete: handleDelete,
+              }
+            : { Save: () => console.log("Save") };
 
     return (
         <Card sx={{ display: "grid" }}>
             <CardHeader
                 avatar={<UserAvatar user={author} size={20} />}
-                action={
-                    <IconButton aria-label="settings">
-                        <MoreVertIcon />
-                    </IconButton>
-                }
+                action={<BasicMenu options={options} />}
                 title={<UserName user={author} />}
                 subheader={answer.createdAt}
                 sx={{ textAlign: "left", paddingBottom: 0 }}

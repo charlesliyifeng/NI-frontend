@@ -15,3 +15,15 @@ export async function createAnswer(answer: Answer): Promise<boolean> {
     const response = await api.post(`NI-api/question/${answer.questionId}/answers`, serializer.serialize(answer));
     return response.status === 201;
 }
+
+// update an answer
+export async function updateAnswer(answer: Answer): Promise<boolean> {
+    const response = await api.put(`NI-api/answer/${answer.id}`, serializer.serialize(answer));
+    return response.status === 200;
+}
+
+// delete an answer
+export async function deleteAnswer(answerId: number): Promise<boolean> {
+    const response = await api.delete(`NI-api/answer/${answerId}`);
+    return response.status === 204;
+}

@@ -3,15 +3,14 @@ import UserAvatar from "../generic/UserAvatar";
 import IconText from "../generic/IconText";
 import TagDisplay from "../generic/TagDisplay";
 import UserName from "../generic/UserName";
-import { formatViews } from "../../lib/helpers/helper";
+import BasicMenu from "../generic/BasicMenu";
+import { formatViews } from "../../lib/util/helper";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
 import CardActionArea from "@mui/material/CardActionArea";
-import IconButton from "@mui/material/IconButton";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import RecommendIcon from "@mui/icons-material/Recommend";
@@ -27,16 +26,16 @@ interface QuestionItemProps {
 const QuestionItem: React.FC<QuestionItemProps> = ({ question }) => {
     const author = question.author;
 
+    const options = {
+        Save: () => console.log("Save"),
+    };
+
     return (
         <Card sx={{ display: "grid" }}>
             <CardActionArea component={Link} to={`/question/${question.id}`}>
                 <CardHeader
                     avatar={<UserAvatar user={author} size={20} />}
-                    action={
-                        <IconButton aria-label="settings">
-                            <MoreVertIcon />
-                        </IconButton>
-                    }
+                    action={<BasicMenu options={options} />}
                     title={<UserName user={author} />}
                     subheader={question.createdAt}
                     sx={{ textAlign: "left", paddingBottom: 0 }}

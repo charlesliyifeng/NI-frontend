@@ -32,7 +32,7 @@ const App: React.FC = () => {
                 const user = await getCurrentUser();
                 setUser(user);
             } catch (error) {
-                console.error(error);
+                console.info("No user signed in");
             }
         };
 
