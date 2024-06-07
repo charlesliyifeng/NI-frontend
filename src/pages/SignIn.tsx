@@ -1,7 +1,7 @@
 import UserContext from "../contexts/UserContext";
 import { signinUser } from "../lib/api/user";
 import React, { useState, useContext } from "react";
-import { Box, Button, Stack, TextField, Typography, Checkbox, FormControlLabel } from "@mui/material";
+import { Link, Box, Button, Stack, TextField, Typography, Checkbox, FormControlLabel } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
@@ -101,6 +101,9 @@ const SignIn: React.FC = () => {
             >
                 Sign In
             </Button>
+            <Link href="/forget-password" variant="body2" sx={{ marginTop: 2 }}>
+                Forgot Password?
+            </Link>
             <Button
                 size="medium"
                 variant="outlined"
