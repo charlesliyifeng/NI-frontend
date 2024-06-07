@@ -77,7 +77,7 @@ const Thread: React.FC = () => {
                 <Grid container spacing={3}>
                     {/* Question details */}
                     <Grid item xs={12}>
-                        <QuestionDetails question={question} />
+                        <QuestionDetails question={question} onQuestionChange={setQuestion} />
                     </Grid>
 
                     {/* Your answer */}
@@ -87,7 +87,7 @@ const Thread: React.FC = () => {
 
                     {/* Answers List */}
                     <Grid item xs={12}>
-                        <AnswersList answers={answers} />
+                        <AnswersList answers={answers} onAnswersChange={setAnswers} />
                     </Grid>
                 </Grid>
             </Container>

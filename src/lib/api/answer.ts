@@ -18,7 +18,7 @@ export async function createAnswer(answer: Answer): Promise<boolean> {
 
 // update an answer
 export async function updateAnswer(answer: Answer): Promise<boolean> {
-    const response = await api.put(`NI-api/answer/${answer.id}`, serializer.serialize(answer));
+    const response = await api.put(`NI-api/answer/${answer.id}/`, serializer.serialize(answer));
     return response.status === 200;
 }
 

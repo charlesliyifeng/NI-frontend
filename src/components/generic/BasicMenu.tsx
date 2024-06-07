@@ -8,9 +8,10 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 interface BasicMenuProps {
     options: Dictionary<() => void>;
+    disabled?: boolean;
 }
 
-const BasicMenu: React.FC<BasicMenuProps> = ({ options }) => {
+const BasicMenu: React.FC<BasicMenuProps> = ({ options, disabled }) => {
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
     const open = Boolean(anchorEl);
 
@@ -35,6 +36,7 @@ const BasicMenu: React.FC<BasicMenuProps> = ({ options }) => {
                 aria-haspopup="true"
                 onClick={handleClick}
                 onMouseDown={(e) => e.stopPropagation()}
+                disabled={disabled}
             >
                 <MoreVertIcon />
             </IconButton>

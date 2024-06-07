@@ -8,6 +8,7 @@ class AnswerSerializer extends Serializer<Answer> {
     public serialize(answer: Answer) {
         return {
             body: answer.body,
+            accepted: answer.accepted,
         };
     }
 

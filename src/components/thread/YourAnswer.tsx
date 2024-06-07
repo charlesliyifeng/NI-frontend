@@ -14,6 +14,7 @@ interface YourAnswerProps {
 const YourAnswer: React.FC<YourAnswerProps> = ({ onAnswerSubmit }) => {
     const navigate = useNavigate();
     const { user } = useContext(UserContext);
+    const signedIn = user.id !== -1;
     const [error, setError] = useState<boolean>(false);
     const [hideControls, setHideControls] = useState<boolean>(true);
 
@@ -37,7 +38,7 @@ const YourAnswer: React.FC<YourAnswerProps> = ({ onAnswerSubmit }) => {
 
     function handleFormClick(event: React.MouseEvent<HTMLDivElement, MouseEvent>) {
         event.preventDefault();
-        if (user.id === -1) {
+        if (!signedIn) {
             navigate("/signin");
             return;
         }

@@ -1,10 +1,11 @@
+import QuestionForm from "./QuestionForm";
 import { Question } from "../../types/Question";
 import UserAvatar from "../generic/UserAvatar";
 import IconText from "../generic/IconText";
 import TagDisplay from "../generic/TagDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
-import { deleteQuestion } from "../../lib/api/question";
+import { deleteQuestion, updateQuestion } from "../../lib/api/question";
 import UserContext from "../../contexts/UserContext";
 import { Dictionary } from "../../lib/util/structs";
 
@@ -21,16 +22,15 @@ import { useNavigate } from "react-router-dom";
 
 interface QuestionDetailsProps {
     question: Question;
+    onQuestionChange: (question: Question) => void;
 }
 
-const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
+const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question, onQuestionChange }) => {
     const navigate = useNavigate();
     const { user } = useContext(UserContext);
+    const [editMode, setEditMode] = React.useState<boolean>(false);
+    const [localQuestion, setLocalQuestion] = React.useState<Question>(question);
     const author = question.author;
-
-    function handleEdit() {
-        console.log("Edit");
-    }
 
     function handleDelete() {
         deleteQuestion(question.id)
@@ -47,6 +47,33 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
             });
     }
 
+    function handleEdit() {
+        setEditMode(true);
+    }
+
+    function handleEditCancel() {
+        setLocalQuestion(question);
+        setEditMode(false);
+    }
+
+    function handleEditSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        console.log("Submiting edited question");
+        updateQuestion(localQuestion)
+            .then((res) => {
+                if (res) {
+                    console.log("Updated");
+                    onQuestionChange(localQuestion);
+                    setEditMode(false);
+                } else {
+                    console.log("Failed to update");
+                }
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+    }
+
     const options: Dictionary<() => void> =
         user.id === author.id
             ? {
@@ -55,6 +82,20 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
                   Delete: handleDelete,
               }
             : { Save: () => console.log("Save") };
+
+    const questionContent = (
+        <>
+            <Typography variant="h4" color={"black"} padding={1}>
+                {question.title}
+            </Typography>
+            {/* Tags */}
+            <TagDisplay tags={question.tags} />
+            <Divider />
+            <Typography variant="body1" sx={{ fontSize: 18 }} padding={2}>
+                {question.body}
+            </Typography>
+        </>
+    );
 
     return (
         <Card sx={{ display: "grid" }}>
@@ -66,15 +107,16 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
                 sx={{ textAlign: "left", paddingBottom: 0 }}
             />
             <CardContent sx={{ textAlign: "left", paddingLeft: 2, paddingBottom: 0 }}>
-                <Typography variant="h4" color={"black"} padding={1}>
-                    {question.title}
-                </Typography>
-                {/* Tags */}
-                <TagDisplay tags={question.tags} />
-                <Divider />
-                <Typography variant="body1" sx={{ fontSize: 18 }} padding={2}>
-                    {question.body}
-                </Typography>
+                {editMode ? (
+                    <QuestionForm
+                        question={localQuestion}
+                        onQuestionChange={setLocalQuestion}
+                        onSubmit={handleEditSubmit}
+                        onCancel={handleEditCancel}
+                    />
+                ) : (
+                    questionContent
+                )}
             </CardContent>
             <CardActions sx={{ display: "grid", p: 1 }}>
                 {/* votes, answers */}
