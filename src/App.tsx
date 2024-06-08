@@ -6,6 +6,7 @@ import Solution from "./pages/Solution";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import Profile from "./pages/Profile";
+import ForgetPassword from "./pages/ForgetPassword";
 import ForumPageLayout from "./templates/ForumPageLayout";
 import { getCurrentUser } from "./lib/api/user";
 
@@ -45,6 +46,7 @@ const App: React.FC = () => {
                 <Route path="signin" element={<SignIn />} />
                 <Route path="signup" element={<SignUp />} />
                 <Route path="profile" element={<Profile />} />
+                <Route path="/forget-password" element={<ForgetPassword />} />
                 <Route path="forum" element={<ForumPageLayout />}>
                     <Route index element={<Forum />} />
                 </Route>

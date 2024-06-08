@@ -48,21 +48,28 @@ export async function signinUser(data: SigninData, remember = false): Promise<Us
 // Update user's information
 export async function updateUser(data: UpdateUserData): Promise<User> {
     //assuming backend api end point available in such formats?
-    const response = await api.put(`/users/${data.id}`, data);
+    const response = await api.put(`/users/..., data);
     return response.data;
 }
 
 //check user email
 export async function checkEmailExists(email: string): Promise<boolean> {
-    try {
         //assuming backend endpoint availabe
-        const response = await api.get(`auth/check-email/${email}`);
+        const response = await api.get(`auth/...);
         return response.data.exists;
-    } catch (error) {
-        throw new Error("Failed to check this email.");
-    }
 }
 */
+
+//TODO: verify user for resetting password
+export async function verifyUser(username: string, email: string): Promise<boolean> {
+    const response = await api.post("/auth/...", { username, email });
+    return response.data.isValid || true;
+}
+
+//TODO: reset user password
+export async function resetPassword(username: string, email: string, newPassword: string): Promise<void> {
+    await api.post("/auth/...", { username, email, newPassword });
+}
 
 // Get new tokens
 async function getTokens(data: SigninData): Promise<Tokens> {
