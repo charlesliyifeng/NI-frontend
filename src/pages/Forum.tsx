@@ -11,6 +11,13 @@ import Grid from "@mui/material/Grid";
 import React, { useEffect, useState } from "react";
 
 const Forum: React.FC = () => {
+    /*
+        Structure: 
+        - ForumOverview (sort, filter)
+        - QuestionsList
+        - Pagination
+    */
+
     const { queryParams, setQueryParams } = useQueryParams();
     const [questions, setQuestions] = useState<Question[]>();
 
@@ -20,7 +27,7 @@ const Forum: React.FC = () => {
                 const response = await getQuestions();
                 setQuestions(response);
             } catch (error) {
-                // Handle error or redirect to login
+                // Handle error
             }
         };
 
@@ -53,10 +60,12 @@ const Forum: React.FC = () => {
                             questionsCount={questions.length}
                         />
                     </Grid>
+
                     {/* Questions List */}
                     <Grid item xs={12}>
                         <QuestionsList questions={questions} />
                     </Grid>
+
                     {/* Pagination */}
                     <Grid item xs={12}>
                         {/* Pagination */}

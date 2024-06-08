@@ -7,7 +7,7 @@ import DashboardIcon from "@mui/icons-material/Dashboard";
 import Home from "@mui/icons-material/Home";
 import TagIcon from "@mui/icons-material/Tag";
 import AssistantIcon from "@mui/icons-material/Assistant";
-import LayersIcon from "@mui/icons-material/Layers";
+import LiveHelpIcon from "@mui/icons-material/LiveHelp";
 import List from "@mui/material/List";
 
 export const SideBarItems: React.FC = () => {
@@ -27,11 +27,11 @@ export const SideBarItems: React.FC = () => {
                 </ListItemIcon>
                 <ListItemText primary="Forum" />
             </ListItemButton>
-            <ListItemButton onClick={() => navigate("/tags")}>
+            <ListItemButton onClick={() => navigate("/question/new")}>
                 <ListItemIcon>
-                    <TagIcon />
+                    <LiveHelpIcon />
                 </ListItemIcon>
-                <ListItemText primary="Tags" />
+                <ListItemText primary="Ask Question" />
             </ListItemButton>
             <ListItemButton onClick={() => navigate("/solution")}>
                 <ListItemIcon>
@@ -39,11 +39,11 @@ export const SideBarItems: React.FC = () => {
                 </ListItemIcon>
                 <ListItemText primary="Ask AI" />
             </ListItemButton>
-            <ListItemButton>
+            <ListItemButton onClick={() => navigate("/tags")}>
                 <ListItemIcon>
-                    <LayersIcon />
+                    <TagIcon />
                 </ListItemIcon>
-                <ListItemText primary="TBD" />
+                <ListItemText primary="Tags" />
             </ListItemButton>
         </List>
     );

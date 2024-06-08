@@ -65,7 +65,7 @@ const Profile: React.FC = () => {
             padding={3}
             sx={{ bgcolor: "#E9FAFF" }}
         >
-            <IconButton onClick={() => navigate("/")} sx={{ position: "absolute", top: 20, left: 20 }}>
+            <IconButton onClick={() => navigate(-1)} sx={{ position: "absolute", top: 20, left: 20 }}>
                 <ArrowBackIcon />
             </IconButton>
             <Card sx={{ width: 400, padding: 2, boxShadow: 3 }}>

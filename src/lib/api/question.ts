@@ -15,3 +15,23 @@ export async function getQuestion(id: number): Promise<Question> {
     const response = await api.get(`NI-api/question/${id}/`);
     return serializer.deserialize(response.data);
 }
+
+// create a question
+export async function createQuestion(question: Question): Promise<number> {
+    const response = await api.post("NI-api/questions", serializer.serialize(question));
+
+    // return the id of the created question
+    return response.data.id;
+}
+
+// update a question
+export async function updateQuestion(question: Question): Promise<boolean> {
+    const response = await api.put(`NI-api/question/${question.id}/`, serializer.serialize(question));
+    return response.status === 200;
+}
+
+// delete a question
+export async function deleteQuestion(questionId: number): Promise<boolean> {
+    const response = await api.delete(`NI-api/question/${questionId}`);
+    return response.status === 204;
+}
