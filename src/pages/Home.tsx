@@ -1,9 +1,8 @@
 import Logo from "../assets/Logo.png";
 import UserContext from "../contexts/UserContext";
 import UserAvatar from "../components/generic/UserAvatar";
-import { newUser } from "../types/User";
+import { User, newUser } from "../types/User";
 import { signoutUser } from "../lib/api/user";
-
 import React, { useState, useContext } from "react";
 import { Stack, Box, Button, TextField, Typography } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
@@ -21,15 +20,31 @@ const Home: React.FC = () => {
         navigate("/solution", { state: { enteredText } });
     };
 
-    const handleSignout = () => {
-        try {
-            signoutUser();
-            setUser(newUser());
-            console.log(user.id + " signed out");
-            navigate("/");
-        } catch (error) {
-            console.error(error);
+    type SignoutButtonProps = {
+        user: User;
+        setUser: React.Dispatch<React.SetStateAction<User>>;
+    };
+
+    const SignoutButton: React.FC<SignoutButtonProps> = ({ user, setUser }) => {
+        const navigate = useNavigate();
+
+        function handleButton() {
+            // sign out
+            try {
+                signoutUser();
+                setUser(newUser());
+                console.log(user.id + " signed out");
+                navigate("/");
+            } catch (error) {
+                console.error(error);
+            }
         }
+
+        return (
+            <Button variant="text" size="small" color="inherit" endIcon={<ExitToAppIcon />} onClick={handleButton}>
+                Sign out
+            </Button>
+        );
     };
 
     return (
@@ -92,15 +107,7 @@ const Home: React.FC = () => {
                         >
                             My Profile
                         </Button>
-                        <Button
-                            variant="text"
-                            size="small"
-                            color="inherit"
-                            endIcon={<ExitToAppIcon />}
-                            onClick={handleSignout}
-                        >
-                            Sign Out
-                        </Button>
+                        <SignoutButton user={user} setUser={setUser} />
                     </Box>
                 ) : (
                     <Button
