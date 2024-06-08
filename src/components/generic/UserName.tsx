@@ -18,7 +18,7 @@ const UserName: React.FC<UserNameProps> = ({ user }) => {
     }
 
     return (
-        <Typography onClick={handleClick} onMouseDown={(e) => e.stopPropagation()}>
+        <Typography onClick={handleClick} onMouseDown={(e) => e.stopPropagation()} display={"inline"}>
             {user.username}
         </Typography>
     );
