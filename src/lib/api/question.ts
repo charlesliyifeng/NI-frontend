@@ -17,9 +17,11 @@ export async function getQuestion(id: number): Promise<Question> {
 }
 
 // create a question
-export async function createQuestion(question: Question): Promise<boolean> {
+export async function createQuestion(question: Question): Promise<number> {
     const response = await api.post("NI-api/questions", serializer.serialize(question));
-    return response.status === 201;
+
+    // return the id of the created question
+    return response.data.id;
 }
 
 // update a question

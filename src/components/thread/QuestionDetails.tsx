@@ -56,8 +56,7 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question, onQuestionC
         setEditMode(false);
     }
 
-    function handleEditSubmit(event: React.FormEvent<HTMLFormElement>) {
-        event.preventDefault();
+    function handleEditSubmit() {
         console.log("Submiting edited question");
         updateQuestion(localQuestion)
             .then((res) => {

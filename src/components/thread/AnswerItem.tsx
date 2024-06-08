@@ -51,8 +51,7 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer, onAnswerChange, onAnswe
         setEditMode(false);
     }
 
-    function handleEditSubmit(event: React.FormEvent<HTMLFormElement>) {
-        event.preventDefault();
+    function handleEditSubmit() {
         console.log("Submiting edited answer");
         updateAnswer(localAnswer)
             .then((res) => {

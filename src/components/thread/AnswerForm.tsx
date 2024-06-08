@@ -1,6 +1,6 @@
 import { Answer } from "../../types/Answer";
 
-import React from "react";
+import React, { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -9,15 +9,25 @@ import Button from "@mui/material/Button";
 interface AnswerFormProps {
     answer: Answer;
     onAnswerChange: (answer: Answer) => void;
-    onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+    onSubmit: () => void;
     onCancel: () => void;
 }
 
 const AnswerForm: React.FC<AnswerFormProps> = ({ answer, onAnswerChange, onSubmit, onCancel }) => {
-    const error = answer.body === "";
+    const [error, setError] = useState<boolean>(false);
 
     function onBodyChange(body: string) {
         onAnswerChange({ ...answer, body });
+        setError(false);
+    }
+
+    function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        if (!answer.body) {
+            setError(true);
+            return;
+        }
+        onSubmit();
     }
 
     return (
@@ -25,7 +35,7 @@ const AnswerForm: React.FC<AnswerFormProps> = ({ answer, onAnswerChange, onSubmi
             component="form"
             noValidate
             autoComplete="off"
-            onSubmit={onSubmit}
+            onSubmit={handleFormSubmit}
             onReset={onCancel}
             sx={{ display: "grid" }}
         >

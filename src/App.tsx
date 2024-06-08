@@ -7,6 +7,7 @@ import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import Profile from "./pages/Profile";
 import Thread from "./pages/Thread";
+import AskQuestion from "./pages/AskQuestion";
 import ForumPageLayout from "./templates/ForumPageLayout";
 import { getCurrentUser } from "./lib/api/user";
 
@@ -51,6 +52,7 @@ const App: React.FC = () => {
                 </Route>
                 <Route path="solution" element={<Solution />} />
                 <Route path="question" element={<ForumPageLayout />}>
+                    <Route path="new" element={<AskQuestion />} />
                     <Route path=":id">
                         <Route index element={<Thread />} />
                     </Route>

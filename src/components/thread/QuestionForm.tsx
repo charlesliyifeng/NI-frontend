@@ -9,19 +9,35 @@ import Button from "@mui/material/Button";
 interface QuestionFormProps {
     question: Question;
     onQuestionChange: (question: Question) => void;
-    onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+    onSubmit: () => void;
     onCancel: () => void;
 }
 
 const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange, onSubmit, onCancel }) => {
-    const error = question.title === "" || question.body === "";
+    const [titleError, setTitleError] = React.useState<boolean>(false);
+    const [bodyError, setBodyError] = React.useState<boolean>(false);
 
     function onTitleChange(title: string) {
         onQuestionChange({ ...question, title });
+        setTitleError(false);
     }
 
     function onBodyChange(body: string) {
         onQuestionChange({ ...question, body });
+        setBodyError(false);
+    }
+
+    function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        if (!question.title) {
+            setTitleError(true);
+            return;
+        }
+        if (!question.body) {
+            setBodyError(true);
+            return;
+        }
+        onSubmit();
     }
 
     return (
@@ -29,7 +45,7 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
             component="form"
             noValidate
             autoComplete="off"
-            onSubmit={onSubmit}
+            onSubmit={handleFormSubmit}
             onReset={onCancel}
             sx={{ display: "grid" }}
         >
@@ -37,8 +53,8 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
                 id="question-title"
                 name="question-title"
                 label="Question Title"
-                error={error}
-                helperText={error ? "Title cannot be empty" : ""}
+                error={titleError}
+                helperText={titleError ? "Title cannot be empty" : ""}
                 value={question.title}
                 onChange={(event) => onTitleChange(event.target.value)}
                 fullWidth
@@ -53,12 +69,13 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
                 name="question-body"
                 label="Question Body"
                 multiline
-                error={error}
-                helperText={error ? "Body cannot be empty" : ""}
+                error={bodyError}
+                helperText={bodyError ? "Body cannot be empty" : ""}
                 value={question.body}
                 onChange={(event) => onBodyChange(event.target.value)}
                 fullWidth
                 margin="normal"
+                minRows={5}
                 sx={{
                     ".MuiInputBase-input": { fontSize: "large" },
                 }}
