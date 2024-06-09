@@ -5,7 +5,7 @@ import { createQuestion } from "../lib/api/question";
 
 import React, { useState, useContext } from "react";
 import { Box, Container, Toolbar, Card, CardContent, Typography } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 const AskQuestion: React.FC = () => {
     const navigate = useNavigate();
@@ -33,7 +33,7 @@ const AskQuestion: React.FC = () => {
     }
 
     if (user.id === -1) {
-        navigate("/signin");
+        return <Navigate to="/signin" />;
     }
 
     return (

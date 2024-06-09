@@ -31,10 +31,11 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
         event.preventDefault();
         if (!question.title) {
             setTitleError(true);
-            return;
         }
         if (!question.body) {
             setBodyError(true);
+        }
+        if (titleError || bodyError) {
             return;
         }
         onSubmit();

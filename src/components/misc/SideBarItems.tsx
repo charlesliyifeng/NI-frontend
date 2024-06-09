@@ -1,4 +1,6 @@
-import React from "react";
+import UserContext from "../../contexts/UserContext";
+
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
@@ -12,6 +14,15 @@ import List from "@mui/material/List";
 
 export const SideBarItems: React.FC = () => {
     const navigate = useNavigate();
+    const { user } = useContext(UserContext);
+
+    function signinRequired(path: string) {
+        if (user.id === -1) {
+            return () => navigate("/signin");
+        } else {
+            return () => navigate(path);
+        }
+    }
 
     return (
         <List component="nav">
@@ -27,7 +38,7 @@ export const SideBarItems: React.FC = () => {
                 </ListItemIcon>
                 <ListItemText primary="Forum" />
             </ListItemButton>
-            <ListItemButton onClick={() => navigate("/question/new")}>
+            <ListItemButton onClick={signinRequired("/question/new")}>
                 <ListItemIcon>
                     <LiveHelpIcon />
                 </ListItemIcon>
