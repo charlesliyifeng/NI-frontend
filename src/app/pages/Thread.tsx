@@ -7,8 +7,11 @@ import { getIdParam } from "../../common/util/helper";
 import { getQuestion } from "../lib/api/question";
 import { createAnswer, getAnswers } from "../lib/api/answer";
 import UserContext from "../contexts/UserContext";
+import { useAppDispatch, useAppSelector } from "../hooks";
+import { set as setAnswersAction } from "../../features/thread/answersSlice";
+import { set as setQuestionAction } from "../../features/thread/questionSlice";
 
-import React, { useEffect, useState, useContext } from "react";
+import React, { useEffect, useContext } from "react";
 import { Box, Container, Grid, Toolbar } from "@mui/material";
 
 const Thread: React.FC = () => {
@@ -20,8 +23,11 @@ const Thread: React.FC = () => {
     */
 
     const id = getIdParam();
-    const [question, setQuestion] = useState<Question>();
-    const [answers, setAnswers] = useState<Answer[]>();
+    const question = useAppSelector((state) => state.question.value);
+    const answers = useAppSelector((state) => state.answers.value);
+    const dispatch = useAppDispatch();
+    const setQuestion = (question: Question) => dispatch(setQuestionAction(question));
+    const setAnswers = (answers: Answer[]) => dispatch(setAnswersAction(answers));
 
     // get current user from context
     const { user } = useContext(UserContext);
@@ -31,8 +37,8 @@ const Thread: React.FC = () => {
             try {
                 const q = await getQuestion(id);
                 setQuestion(q);
-                const response = await getAnswers(q.id);
-                setAnswers(response);
+                const ans = await getAnswers(q.id);
+                setAnswers(ans);
             } catch (error) {
                 // Handle error
             }
@@ -57,6 +63,7 @@ const Thread: React.FC = () => {
         });
     }
 
+    // TODO: Add loading spinner
     if (question === undefined || answers === undefined) {
         return <div></div>;
     }
@@ -87,7 +94,7 @@ const Thread: React.FC = () => {
 
                     {/* Answers List */}
                     <Grid item xs={12}>
-                        <AnswersList answers={answers} onAnswersChange={setAnswers} />
+                        <AnswersList answers={answers} />
                     </Grid>
                 </Grid>
             </Container>

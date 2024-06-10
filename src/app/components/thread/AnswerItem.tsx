@@ -6,6 +6,8 @@ import BasicMenu from "../generic/BasicMenu";
 import { deleteAnswer, updateAnswer } from "../../lib/api/answer";
 import { Dictionary } from "../../../common/util/structs";
 import UserContext from "../../contexts/UserContext";
+import { useAppDispatch } from "../../hooks";
+import { update, remove } from "../../../features/thread/answersSlice";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -17,22 +19,23 @@ import React, { useContext, useState } from "react";
 
 interface AnswerItemProps {
     answer: Answer;
-    onAnswerChange: (answer: Answer) => void;
-    onAnswerDelete: (answer: Answer) => void;
 }
 
-const AnswerItem: React.FC<AnswerItemProps> = ({ answer, onAnswerChange, onAnswerDelete }) => {
+const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
     const { user } = useContext(UserContext);
     const [editMode, setEditMode] = useState<boolean>(false);
     const [localAnswer, setlocalAnswer] = useState<Answer>(answer);
     const author = answer.author;
+    const dispatch = useAppDispatch();
+    const onAnswerChange = (answer: Answer) => dispatch(update(answer));
+    const onAnswerDelete = (id: number) => dispatch(remove(id));
 
     function handleDelete() {
         deleteAnswer(answer.id)
             .then((res) => {
                 if (res) {
                     console.log("Deleted");
-                    onAnswerDelete(answer);
+                    onAnswerDelete(answer.id);
                 } else {
                     console.log("Failed to delete");
                 }

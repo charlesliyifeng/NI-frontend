@@ -8,6 +8,8 @@ import BasicMenu from "../generic/BasicMenu";
 import { deleteQuestion, updateQuestion } from "../../lib/api/question";
 import UserContext from "../../contexts/UserContext";
 import { Dictionary } from "../../../common/util/structs";
+import { useAppDispatch } from "../../hooks";
+import { remove } from "../../../features/forum/questionsSlice";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -31,12 +33,14 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question, onQuestionC
     const [editMode, setEditMode] = React.useState<boolean>(false);
     const [localQuestion, setLocalQuestion] = React.useState<Question>(question);
     const author = question.author;
+    const dispatch = useAppDispatch();
 
     function handleDelete() {
         deleteQuestion(question.id)
             .then((res) => {
                 if (res) {
                     console.log("Deleted");
+                    dispatch(remove(question.id));
                     navigate("/forum");
                 } else {
                     console.log("Failed to delete");

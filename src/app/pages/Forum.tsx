@@ -3,12 +3,14 @@ import ForumOverview from "../components/forum/ForumOverview";
 import useQueryParams from "../../common/hooks/useQueryParams.hook";
 import QuestionsList from "../components/forum/QuestionsList";
 import { getQuestions } from "../lib/api/question";
+import { useAppDispatch, useAppSelector } from "../hooks";
+import { set as setQuestionAction } from "../../features/forum/questionsSlice";
 
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 
 const Forum: React.FC = () => {
     /*
@@ -19,13 +21,15 @@ const Forum: React.FC = () => {
     */
 
     const { queryParams, setQueryParams } = useQueryParams();
-    const [questions, setQuestions] = useState<Question[]>();
+    const questions = useAppSelector((state) => state.questions.value);
+    const dispatch = useAppDispatch();
+    const setQuestions = (questions: Question[]) => dispatch(setQuestionAction(questions));
 
     useEffect(() => {
         const fetchQuestions = async () => {
             try {
-                const response = await getQuestions();
-                setQuestions(response);
+                const data = await getQuestions();
+                setQuestions(data);
             } catch (error) {
                 // Handle error
             }
@@ -34,6 +38,7 @@ const Forum: React.FC = () => {
         fetchQuestions();
     }, []);
 
+    // TODO: Add loading spinner
     if (questions === undefined) {
         return <div></div>;
     }
