@@ -1,4 +1,4 @@
-import { Dictionary } from "../../lib/util/structs";
+import { Dictionary } from "../../../common/util/structs";
 
 import React from "react";
 import IconButton from "@mui/material/IconButton";

@@ -7,7 +7,7 @@ import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
 import { deleteQuestion, updateQuestion } from "../../lib/api/question";
 import UserContext from "../../contexts/UserContext";
-import { Dictionary } from "../../lib/util/structs";
+import { Dictionary } from "../../../common/util/structs";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";

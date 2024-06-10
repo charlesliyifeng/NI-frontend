@@ -1,4 +1,4 @@
-import Logo from "../assets/Logo.png";
+import Logo from "../../assets/Logo.png";
 import UserContext from "../contexts/UserContext";
 import UserAvatar from "../components/generic/UserAvatar";
 import { User, newUser } from "../types/User";

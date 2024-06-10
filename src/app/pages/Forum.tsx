@@ -1,6 +1,6 @@
 import { Question } from "../types/Question";
 import ForumOverview from "../components/forum/ForumOverview";
-import useQueryParams from "../lib/hooks/useQueryParams.hook";
+import useQueryParams from "../../common/hooks/useQueryParams.hook";
 import QuestionsList from "../components/forum/QuestionsList";
 import { getQuestions } from "../lib/api/question";
 

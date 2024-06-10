@@ -1,4 +1,4 @@
-import { TokenManager } from "../util/TokenManager";
+import { TokenManager } from "../../../common/util/TokenManager";
 import axios from "axios";
 
 const BACKEND_URL = "https://natural-intelligence-natural-intelligence-f5f122e7.koyeb.app/";

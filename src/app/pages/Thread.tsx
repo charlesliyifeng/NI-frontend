@@ -3,7 +3,7 @@ import { Answer, newAnswer } from "../types/Answer";
 import QuestionDetails from "../components/thread/QuestionDetails";
 import YourAnswer from "../components/thread/YourAnswer";
 import AnswersList from "../components/thread/AnswersList";
-import { getIdParam } from "../lib/util/helper";
+import { getIdParam } from "../../common/util/helper";
 import { getQuestion } from "../lib/api/question";
 import { createAnswer, getAnswers } from "../lib/api/answer";
 import UserContext from "../contexts/UserContext";

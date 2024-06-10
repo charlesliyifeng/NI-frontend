@@ -4,7 +4,7 @@ import UserAvatar from "../generic/UserAvatar";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
 import { deleteAnswer, updateAnswer } from "../../lib/api/answer";
-import { Dictionary } from "../../lib/util/structs";
+import { Dictionary } from "../../../common/util/structs";
 import UserContext from "../../contexts/UserContext";
 
 import Card from "@mui/material/Card";
