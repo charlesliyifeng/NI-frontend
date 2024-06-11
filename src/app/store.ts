@@ -1,14 +1,7 @@
-import questionsReducer from "../features/forum/questionsSlice";
-import questionReducer from "../features/thread/questionSlice";
-import answersReducer from "../features/thread/answersSlice";
 import { configureStore } from "@reduxjs/toolkit";
 
 const store = configureStore({
-    reducer: {
-        questions: questionsReducer,
-        question: questionReducer,
-        answers: answersReducer,
-    },
+    reducer: {},
 });
 
 export default store;
