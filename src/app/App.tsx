@@ -32,6 +32,7 @@ const App: React.FC = () => {
         const loadUser = async () => {
             try {
                 const user = await getCurrentUser();
+                console.log("User signed in: ", user.id);
                 setUser(user);
             } catch (error) {
                 console.info("No user signed in");

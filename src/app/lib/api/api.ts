@@ -5,6 +5,9 @@ const BACKEND_URL = "https://natural-intelligence-natural-intelligence-f5f122e7.
 
 const api = axios.create({
     baseURL: BACKEND_URL,
+    headers: {
+        "Content-Type": "application/json",
+    },
 });
 
 // requests interceptor to append authorization header
@@ -21,7 +24,10 @@ api.interceptors.request.use(
 
 // response interceptor to refresh token on receiving 401 status
 api.interceptors.response.use(
-    (response) => response,
+    (response) => {
+        // modify the response data
+        return response;
+    },
     async (error) => {
         const originalRequest = error.config;
 

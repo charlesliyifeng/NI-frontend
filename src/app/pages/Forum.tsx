@@ -1,14 +1,13 @@
-import { Question } from "../types/Question";
 import ForumOverview from "../components/forum/ForumOverview";
 import useQueryParams from "../../common/hooks/useQueryParams.hook";
 import QuestionsList from "../components/forum/QuestionsList";
-import { getQuestions } from "../lib/api/question";
+import { useGetQuestionsQuery } from "../../features/api/apiSlice";
 
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 const Forum: React.FC = () => {
     /*
@@ -19,22 +18,11 @@ const Forum: React.FC = () => {
     */
 
     const { queryParams, setQueryParams } = useQueryParams();
-    const [questions, setQuestions] = useState<Question[]>();
+    const { data: questions, isLoading, isFetching } = useGetQuestionsQuery();
 
-    useEffect(() => {
-        const fetchQuestions = async () => {
-            try {
-                const response = await getQuestions();
-                setQuestions(response);
-            } catch (error) {
-                // Handle error
-            }
-        };
-
-        fetchQuestions();
-    }, []);
-
-    if (questions === undefined) {
+    if (isLoading || isFetching) {
+        return <div>Loading...</div>;
+    } else if (questions === undefined) {
         return <div></div>;
     }
 

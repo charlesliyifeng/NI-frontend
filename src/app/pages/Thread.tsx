@@ -7,6 +7,7 @@ import { getIdParam } from "../../common/util/helper";
 import { getQuestion } from "../lib/api/question";
 import { createAnswer, getAnswers } from "../lib/api/answer";
 import UserContext from "../contexts/UserContext";
+import { useGetQuestionQuery, useGetAnswersQuery } from "../../features/api/apiSlice";
 
 import React, { useEffect, useState, useContext } from "react";
 import { Box, Container, Grid, Toolbar } from "@mui/material";
