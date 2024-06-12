@@ -1,9 +1,10 @@
 /* eslint @typescript-eslint/no-explicit-any: 0 */
 /* eslint @typescript-eslint/no-unused-vars: 0 */
 
+import api from "./api";
 import { apiSlice } from "./apiSlice";
 import { User } from "../../app/types/User";
-import { Tokens } from "../../common/util/TokenManager";
+import { Tokens, TokenManager } from "../../common/util/TokenManager";
 
 export interface SigninData {
     email: string;
@@ -27,11 +28,29 @@ const userApi = apiSlice.injectEndpoints({
         deleteUser: build.mutation<void, void>({
             query: () => ({ url: `/auth/users/me/`, method: "DELETE" }),
         }),
-        getTokens: build.query<Tokens, SigninData>({
-            query: (data) => ({ url: `/auth/jwt/create/`, method: "POST", data }),
-        }),
     }),
     overrideExisting: false,
 });
 
-export const { useGetCurrentUserQuery, useCreateUserMutation, useDeleteUserMutation, useGetTokensQuery } = userApi;
+export const { useGetCurrentUserQuery, useCreateUserMutation, useDeleteUserMutation } = userApi;
+
+// signin / signout
+export async function signinUser(data: SigninData, remember = false): Promise<User> {
+    const tokens = await getTokens(data);
+    TokenManager.setToken(tokens, remember);
+    return getCurrentUser();
+}
+
+export function signoutUser() {
+    TokenManager.clearToken();
+}
+
+async function getTokens(data: SigninData): Promise<Tokens> {
+    const response = await api.post("/auth/jwt/create/", data);
+    return response.data;
+}
+
+export async function getCurrentUser(): Promise<User> {
+    const response = await api.get("/auth/users/me/");
+    return response.data;
+}

@@ -1,4 +1,5 @@
-import { verifyUser, resetPassword } from "../lib/api/user";
+// import { verifyUser, resetPassword } from "../lib/api/user";
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState } from "react";
 import { Box, Button, Stack, TextField, Typography } from "@mui/material";
 import HomeIcon from "@mui/icons-material/Home";
@@ -23,13 +24,14 @@ const ForgetPassword: React.FC = () => {
 
     const handleVerifyUser = async () => {
         try {
+            /*
             const isValidUser = await verifyUser(username, email);
             if (isValidUser) {
                 setIsVerified(true);
                 setMessage("User verified. Please enter a new password.");
             } else {
                 setError("Username and email do not match.");
-            }
+            }*/
         } catch (err) {
             console.error(err);
             setError("Failed to verify user, please try again.");
@@ -48,8 +50,8 @@ const ForgetPassword: React.FC = () => {
         }
 
         try {
-            await resetPassword(username, email, newPassword);
-            setMessage("Password reset successfully. Please sign in with your new password.");
+            //await resetPassword(username, email, newPassword);
+            //setMessage("Password reset successfully. Please sign in with your new password.");
             navigate("/SignIn");
         } catch (err) {
             console.error(err);

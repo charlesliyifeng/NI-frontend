@@ -10,7 +10,7 @@ import Thread from "./pages/Thread";
 import AskQuestion from "./pages/AskQuestion";
 import ForgetPassword from "./pages/ForgetPassword";
 import ForumPageLayout from "./templates/ForumPageLayout";
-import { getCurrentUser } from "./lib/api/user";
+import { getCurrentUser } from "../features/api/userSlice";
 
 import { blue, orange } from "@mui/material/colors";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
@@ -28,18 +28,17 @@ const App: React.FC = () => {
     const [user, setUser] = useState<User>(newUser());
 
     useEffect(() => {
-        // check if user is already signed in
-        const loadUser = async () => {
+        const fetchUser = async () => {
             try {
                 const user = await getCurrentUser();
-                console.log("User signed in: ", user.id);
                 setUser(user);
-            } catch (error) {
+                console.info("User signed in");
+            } catch (err) {
                 console.info("No user signed in");
             }
         };
 
-        loadUser();
+        fetchUser();
     }, []);
 
     const router = createBrowserRouter(

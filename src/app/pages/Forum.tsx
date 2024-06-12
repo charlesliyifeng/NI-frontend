@@ -24,8 +24,6 @@ const Forum: React.FC = () => {
         return <div>Loading...</div>;
     } else if (!isSuccess) {
         return <div>Error</div>;
-    } else {
-        console.log("loaded");
     }
 
     return (

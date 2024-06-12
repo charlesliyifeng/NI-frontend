@@ -1,7 +1,7 @@
 import UserAvatar from "../generic/UserAvatar";
 import UserContext from "../../contexts/UserContext";
 import { User, newUser } from "../../types/User";
-import { signoutUser } from "../../lib/api/user";
+import { signoutUser } from "../../../features/api/userSlice";
 
 import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
@@ -31,8 +31,9 @@ const BootstrapButton = styled(Button)({
 });
 
 const SigninButton: React.FC = () => {
+    const navigate = useNavigate();
     return (
-        <BootstrapButton variant="outlined" href="/signin">
+        <BootstrapButton variant="outlined" onClick={() => navigate("/signin")}>
             Sign in
         </BootstrapButton>
     );
@@ -67,8 +68,14 @@ export const SignoutButton: React.FC<SignoutButtonProps> = ({ user, setUser }) =
 };
 
 const SignupButton: React.FC = () => {
+    const navigate = useNavigate();
+
     return (
-        <BootstrapButton variant="outlined" href="/signup" sx={{ backgroundColor: "white", color: "#2196f3" }}>
+        <BootstrapButton
+            variant="outlined"
+            onClick={() => navigate("/signup")}
+            sx={{ backgroundColor: "white", color: "#2196f3" }}
+        >
             Sign up
         </BootstrapButton>
     );

@@ -2,7 +2,7 @@ import Logo from "../../assets/Logo.png";
 import UserContext from "../contexts/UserContext";
 import UserAvatar from "../components/generic/UserAvatar";
 import { User, newUser } from "../types/User";
-import { signoutUser } from "../lib/api/user";
+import { signoutUser } from "../../features/api/userSlice";
 import React, { useState, useContext } from "react";
 import { Stack, Box, Button, TextField, Typography } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";

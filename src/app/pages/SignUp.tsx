@@ -1,6 +1,6 @@
-import { createUser } from "../lib/api/user";
-import React, { useState } from "react";
+import { useCreateUserMutation } from "../../features/api/userSlice";
 
+import React, { useState } from "react";
 import { Box, Button, Stack, TextField, Typography, IconButton } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
@@ -14,6 +14,7 @@ const SignUp: React.FC = () => {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [username, setUsername] = useState("");
     const [error, setError] = useState("");
+    const [createUser, { isLoading: loadingCreateUser }] = useCreateUserMutation();
 
     const validatePassword = (password: string) => {
         const lengthValid = password.length >= 8;
@@ -33,14 +34,13 @@ const SignUp: React.FC = () => {
             return;
         }
 
-        try {
-            await createUser({ email, username, password });
-            navigate("/SignIn");
-        } catch (err) {
-            console.log(err);
-
-            // TODO: add custom error messages
-            setError("Failed to sign up, please try again.");
+        if (!loadingCreateUser) {
+            try {
+                await createUser({ email, password, username }).unwrap();
+                navigate("/SignIn");
+            } catch (error) {
+                setError("Failed to create user.");
+            }
         }
     };
 
