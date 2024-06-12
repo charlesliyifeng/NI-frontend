@@ -1,5 +1,5 @@
-import TopBar from "../../components/misc/TopBar";
-import SideBar from "../../components/misc/SideBar";
+import TopBar from "../components/misc/TopBar";
+import SideBar from "../components/misc/SideBar";
 
 import React from "react";
 import CssBaseline from "@mui/material/CssBaseline";

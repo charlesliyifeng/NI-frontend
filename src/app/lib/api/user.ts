@@ -44,6 +44,23 @@ export async function signinUser(data: SigninData, remember = false): Promise<Us
     return getCurrentUser();
 }
 
+// Get new tokens
+async function getTokens(data: SigninData): Promise<Tokens> {
+    const response = await api.post("/auth/jwt/create/", data);
+    return response.data;
+}
+
+// Sign out current user
+export function signoutUser() {
+    TokenManager.clearToken();
+}
+
+// delete current user
+export async function deleteUser(): Promise<void> {
+    await api.delete("/auth/users/me/");
+    TokenManager.clearToken();
+}
+
 /*
 // Update user's information
 export async function updateUser(data: UpdateUserData): Promise<User> {
@@ -69,21 +86,4 @@ export async function verifyUser(username: string, email: string): Promise<boole
 //TODO: reset user password
 export async function resetPassword(username: string, email: string, newPassword: string): Promise<void> {
     await api.post("/auth/...", { username, email, newPassword });
-}
-
-// Get new tokens
-async function getTokens(data: SigninData): Promise<Tokens> {
-    const response = await api.post("/auth/jwt/create/", data);
-    return response.data;
-}
-
-// Sign out current user
-export function signoutUser() {
-    TokenManager.clearToken();
-}
-
-// delete current user
-export async function deleteUser(): Promise<void> {
-    await api.delete("/auth/users/me/");
-    TokenManager.clearToken();
 }
