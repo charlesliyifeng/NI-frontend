@@ -1,5 +1,4 @@
 /* eslint @typescript-eslint/no-explicit-any: 0 */
-/* eslint @typescript-eslint/no-unused-vars: 0 */
 
 import api from "./api";
 import QuestionSerializer from "./serializers/QuestionSerializer";
@@ -8,7 +7,7 @@ import { Question } from "../../app/types/Question";
 import { Answer } from "../../app/types/Answer";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type { BaseQueryFn } from "@reduxjs/toolkit/query";
-import type { AxiosRequestConfig, AxiosError, AxiosResponse } from "axios";
+import type { AxiosRequestConfig, AxiosError } from "axios";
 
 const BACKEND_URL = "https://natural-intelligence-natural-intelligence-f5f122e7.koyeb.app";
 const questionSerializer = new QuestionSerializer();

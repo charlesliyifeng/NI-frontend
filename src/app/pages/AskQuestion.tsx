@@ -1,7 +1,7 @@
 import { Question, newQuestion } from "../types/Question";
 import QuestionForm from "../components/thread/QuestionForm";
 import UserContext from "../contexts/UserContext";
-import { createQuestion } from "../lib/api/question";
+import { useCreateQuestionMutation } from "../../features/api/apiSlice";
 
 import React, { useState, useContext } from "react";
 import { Box, Container, Toolbar, Card, CardContent, Typography } from "@mui/material";
@@ -11,21 +11,18 @@ const AskQuestion: React.FC = () => {
     const navigate = useNavigate();
     const { user } = useContext(UserContext);
     const [question, setQuestion] = useState<Question>(newQuestion(user));
+    const [createQuestion, { isLoading: loadingCreateQuestion }] = useCreateQuestionMutation();
 
-    function handleQuestionSubmit() {
+    async function handleQuestionSubmit() {
         // Submit question through api
-        createQuestion(question)
-            .then((id) => {
-                if (id) {
-                    console.log("Question created with id: " + id);
-                    navigate(`/question/${id}`);
-                } else {
-                    console.log("Failed to create question");
-                }
-            })
-            .catch((error) => {
+        if (!loadingCreateQuestion) {
+            try {
+                const id = await createQuestion(question).unwrap();
+                navigate(`/question/${id}`);
+            } catch (error) {
                 console.log(error);
-            });
+            }
+        }
     }
 
     function handleQuestionCancel() {

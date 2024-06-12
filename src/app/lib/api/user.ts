@@ -27,13 +27,13 @@ interface UpdateUserData {
 
 // Get current user
 export async function getCurrentUser(): Promise<User> {
-    const response = await api.get("auth/users/me/");
+    const response = await api.get("/auth/users/me/");
     return response.data;
 }
 
 // Sign up a new user
 export async function createUser(data: SignupData): Promise<User> {
-    const response = await api.post("auth/users/", data);
+    const response = await api.post("/auth/users/", data);
     return response.data;
 }
 
@@ -73,7 +73,7 @@ export async function resetPassword(username: string, email: string, newPassword
 
 // Get new tokens
 async function getTokens(data: SigninData): Promise<Tokens> {
-    const response = await api.post("auth/jwt/create/", data);
+    const response = await api.post("/auth/jwt/create/", data);
     return response.data;
 }
 
@@ -84,6 +84,6 @@ export function signoutUser() {
 
 // delete current user
 export async function deleteUser(): Promise<void> {
-    await api.delete("auth/users/me/");
+    await api.delete("/auth/users/me/");
     TokenManager.clearToken();
 }
