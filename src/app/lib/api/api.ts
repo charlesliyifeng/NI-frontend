@@ -49,6 +49,7 @@ api.interceptors.response.use(
             } catch (error) {
                 // Handle refresh token error or redirect to login
                 console.log("Refresh token error: ", error);
+                TokenManager.clearToken();
             }
         }
 

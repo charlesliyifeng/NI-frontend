@@ -18,12 +18,14 @@ const Forum: React.FC = () => {
     */
 
     const { queryParams, setQueryParams } = useQueryParams();
-    const { data: questions, isLoading, isFetching } = useGetQuestionsQuery();
+    const { data: questions, isLoading, isSuccess } = useGetQuestionsQuery();
 
-    if (isLoading || isFetching) {
+    if (isLoading) {
         return <div>Loading...</div>;
-    } else if (questions === undefined) {
-        return <div></div>;
+    } else if (!isSuccess) {
+        return <div>Error</div>;
+    } else {
+        console.log("loaded");
     }
 
     return (

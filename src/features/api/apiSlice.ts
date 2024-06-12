@@ -52,14 +52,17 @@ const axiosBaseQuery =
 export const apiSlice = createApi({
     reducerPath: "api",
     baseQuery: axiosBaseQuery({ baseUrl: BACKEND_URL }),
+    tagTypes: ["Question", "Answer"],
     endpoints: (build) => ({
         getQuestions: build.query<Question[], void>({
             query: () => ({ url: `/NI-api/questions` }),
             transformResponse: (response: any[]) => questionSerializer.deserializeList(response),
+            providesTags: ["Question"],
         }),
         getQuestion: build.query<Question, number>({
             query: (id) => ({ url: `/NI-api/question/${id}/` }),
             transformResponse: (response) => questionSerializer.deserialize(response),
+            providesTags: ["Question"],
         }),
         createQuestion: build.mutation<number, Question>({
             query: (question) => ({
@@ -68,6 +71,7 @@ export const apiSlice = createApi({
                 data: questionSerializer.serialize(question),
             }),
             transformResponse: (response: any) => response.id,
+            invalidatesTags: ["Question"],
         }),
         updateQuestion: build.mutation<void, Question>({
             query: (question) => ({
@@ -75,13 +79,16 @@ export const apiSlice = createApi({
                 method: "PUT",
                 data: questionSerializer.serialize(question),
             }),
+            invalidatesTags: ["Question"],
         }),
         deleteQuestion: build.mutation<void, number>({
             query: (id) => ({ url: `/NI-api/question/${id}`, method: "DELETE" }),
+            invalidatesTags: ["Question"],
         }),
         getAnswers: build.query<Answer[], number>({
             query: (questionId) => ({ url: `/NI-api/question/${questionId}/answers` }),
             transformResponse: (response: any[]) => answerSerializer.deserializeList(response),
+            providesTags: ["Answer"],
         }),
         createAnswer: build.mutation<number, Answer>({
             query: (answer) => ({
@@ -90,6 +97,7 @@ export const apiSlice = createApi({
                 data: answerSerializer.serialize(answer),
             }),
             transformResponse: (response: any) => response.id,
+            invalidatesTags: ["Answer"],
         }),
         updateAnswer: build.mutation<void, Answer>({
             query: (answer) => ({
@@ -97,9 +105,11 @@ export const apiSlice = createApi({
                 method: "PUT",
                 data: answerSerializer.serialize(answer),
             }),
+            invalidatesTags: ["Answer"],
         }),
         deleteAnswer: build.mutation<void, number>({
             query: (id) => ({ url: `/NI-api/answer/${id}`, method: "DELETE" }),
+            invalidatesTags: ["Answer"],
         }),
     }),
 });

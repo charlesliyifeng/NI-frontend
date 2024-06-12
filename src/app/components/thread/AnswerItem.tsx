@@ -3,9 +3,9 @@ import { Answer } from "../../types/Answer";
 import UserAvatar from "../generic/UserAvatar";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
-import { deleteAnswer, updateAnswer } from "../../lib/api/answer";
 import { Dictionary } from "../../../common/util/structs";
 import UserContext from "../../contexts/UserContext";
+import { useDeleteAnswerMutation, useUpdateAnswerMutation } from "../../../features/api/apiSlice";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -17,29 +17,26 @@ import React, { useContext, useState } from "react";
 
 interface AnswerItemProps {
     answer: Answer;
-    onAnswerChange: (answer: Answer) => void;
-    onAnswerDelete: (answer: Answer) => void;
 }
 
-const AnswerItem: React.FC<AnswerItemProps> = ({ answer, onAnswerChange, onAnswerDelete }) => {
+const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
     const { user } = useContext(UserContext);
     const [editMode, setEditMode] = useState<boolean>(false);
     const [localAnswer, setlocalAnswer] = useState<Answer>(answer);
     const author = answer.author;
 
-    function handleDelete() {
-        deleteAnswer(answer.id)
-            .then((res) => {
-                if (res) {
-                    console.log("Deleted");
-                    onAnswerDelete(answer);
-                } else {
-                    console.log("Failed to delete");
-                }
-            })
-            .catch((error) => {
+    const [deleteAnswer, { isLoading: loadingDeleteAnswer }] = useDeleteAnswerMutation();
+    const [updateAnswer, { isLoading: loadingUpdateAnswer }] = useUpdateAnswerMutation();
+
+    async function handleDelete() {
+        if (!loadingDeleteAnswer) {
+            try {
+                console.log("Deleting answer");
+                await deleteAnswer(answer.id).unwrap();
+            } catch (error) {
                 console.log(error);
-            });
+            }
+        }
     }
 
     function handleEdit() {
@@ -51,21 +48,16 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer, onAnswerChange, onAnswe
         setEditMode(false);
     }
 
-    function handleEditSubmit() {
+    async function handleEditSubmit() {
         console.log("Submiting edited answer");
-        updateAnswer(localAnswer)
-            .then((res) => {
-                if (res) {
-                    console.log("Updated");
-                    onAnswerChange(localAnswer);
-                    setEditMode(false);
-                } else {
-                    console.log("Failed to update");
-                }
-            })
-            .catch((error) => {
+        if (!loadingUpdateAnswer) {
+            try {
+                await updateAnswer(localAnswer).unwrap();
+                setEditMode(false);
+            } catch (error) {
                 console.log(error);
-            });
+            }
+        }
     }
 
     const options: Dictionary<() => void> =

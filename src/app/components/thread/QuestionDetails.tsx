@@ -5,9 +5,9 @@ import IconText from "../generic/IconText";
 import TagDisplay from "../generic/TagDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
-import { deleteQuestion, updateQuestion } from "../../lib/api/question";
 import UserContext from "../../contexts/UserContext";
 import { Dictionary } from "../../../common/util/structs";
+import { useDeleteQuestionMutation, useUpdateQuestionMutation } from "../../../features/api/apiSlice";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -22,29 +22,28 @@ import { useNavigate } from "react-router-dom";
 
 interface QuestionDetailsProps {
     question: Question;
-    onQuestionChange: (question: Question) => void;
 }
 
-const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question, onQuestionChange }) => {
+const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
     const navigate = useNavigate();
     const { user } = useContext(UserContext);
     const [editMode, setEditMode] = React.useState<boolean>(false);
     const [localQuestion, setLocalQuestion] = React.useState<Question>(question);
     const author = question.author;
 
-    function handleDelete() {
-        deleteQuestion(question.id)
-            .then((res) => {
-                if (res) {
-                    console.log("Deleted");
-                    navigate("/forum");
-                } else {
-                    console.log("Failed to delete");
-                }
-            })
-            .catch((error) => {
+    const [deleteQuestion, { isLoading: loadingDeleteQuestion }] = useDeleteQuestionMutation();
+    const [updateQuestion, { isLoading: loadingUpdateQuestion }] = useUpdateQuestionMutation();
+
+    async function handleDelete() {
+        if (!loadingDeleteQuestion) {
+            try {
+                console.log("Deleting question");
+                await deleteQuestion(question.id).unwrap();
+                navigate("/forum");
+            } catch (error) {
                 console.log(error);
-            });
+            }
+        }
     }
 
     function handleEdit() {
@@ -56,21 +55,16 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question, onQuestionC
         setEditMode(false);
     }
 
-    function handleEditSubmit() {
+    async function handleEditSubmit() {
         console.log("Submiting edited question");
-        updateQuestion(localQuestion)
-            .then((res) => {
-                if (res) {
-                    console.log("Updated");
-                    onQuestionChange(localQuestion);
-                    setEditMode(false);
-                } else {
-                    console.log("Failed to update");
-                }
-            })
-            .catch((error) => {
+        if (!loadingUpdateQuestion) {
+            try {
+                updateQuestion(localQuestion).unwrap();
+                setEditMode(false);
+            } catch (error) {
                 console.log(error);
-            });
+            }
+        }
     }
 
     const options: Dictionary<() => void> =

@@ -1,15 +1,12 @@
-import { Question } from "../types/Question";
-import { Answer, newAnswer } from "../types/Answer";
+import { newAnswer } from "../types/Answer";
 import QuestionDetails from "../components/thread/QuestionDetails";
 import YourAnswer from "../components/thread/YourAnswer";
 import AnswersList from "../components/thread/AnswersList";
 import { getIdParam } from "../../common/util/helper";
-import { getQuestion } from "../lib/api/question";
-import { createAnswer, getAnswers } from "../lib/api/answer";
 import UserContext from "../contexts/UserContext";
-import { useGetQuestionQuery, useGetAnswersQuery } from "../../features/api/apiSlice";
+import { useGetAnswersQuery, useGetQuestionQuery, useCreateAnswerMutation } from "../../features/api/apiSlice";
 
-import React, { useEffect, useState, useContext } from "react";
+import React, { useContext } from "react";
 import { Box, Container, Grid, Toolbar } from "@mui/material";
 
 const Thread: React.FC = () => {
@@ -21,45 +18,32 @@ const Thread: React.FC = () => {
     */
 
     const id = getIdParam();
-    const [question, setQuestion] = useState<Question>();
-    const [answers, setAnswers] = useState<Answer[]>();
 
     // get current user from context
     const { user } = useContext(UserContext);
+    const { data: question, isLoading: loadingQuestion, isSuccess: successQuestion } = useGetQuestionQuery(id);
+    const { data: answers, isLoading: loadingAnswers, isSuccess: successAnswers } = useGetAnswersQuery(id);
+    const [createAnswer, { isLoading: loadingCreateAnswer }] = useCreateAnswerMutation();
+    const isLoading = loadingAnswers || loadingQuestion;
+    const isSuccess = successAnswers && successQuestion;
 
-    useEffect(() => {
-        const fetchAnswers = async () => {
-            try {
-                const q = await getQuestion(id);
-                setQuestion(q);
-                const ans = await getAnswers(q.id);
-                setAnswers(ans);
-            } catch (error) {
-                // Handle error
-            }
-        };
-
-        fetchAnswers();
-    }, []);
-
-    function handleAnswerSubmit(body: string) {
+    async function handleAnswerSubmit(body: string) {
         const ans = newAnswer(user, question!.id, body);
 
         // Submit answer through api
-        createAnswer(ans).then((response) => {
-            if (response) {
-                // Update answers list
-                getAnswers(question!.id).then((response) => {
-                    setAnswers(response);
-                });
-            } else {
-                // Handle error
+        if (!loadingCreateAnswer) {
+            try {
+                await createAnswer(ans).unwrap();
+            } catch (error) {
+                console.log(error);
             }
-        });
+        }
     }
 
-    if (question === undefined || answers === undefined) {
+    if (isLoading) {
         return <div></div>;
+    } else if (!isSuccess || question === undefined || answers === undefined) {
+        return <div>Error</div>;
     }
 
     return (
@@ -78,7 +62,7 @@ const Thread: React.FC = () => {
                 <Grid container spacing={3}>
                     {/* Question details */}
                     <Grid item xs={12}>
-                        <QuestionDetails question={question} onQuestionChange={setQuestion} />
+                        <QuestionDetails question={question} />
                     </Grid>
 
                     {/* Your answer */}
@@ -88,7 +72,7 @@ const Thread: React.FC = () => {
 
                     {/* Answers List */}
                     <Grid item xs={12}>
-                        <AnswersList answers={answers} onAnswersChange={setAnswers} />
+                        <AnswersList answers={answers} />
                     </Grid>
                 </Grid>
             </Container>
