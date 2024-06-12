@@ -4,7 +4,8 @@ import YourAnswer from "../components/thread/YourAnswer";
 import AnswersList from "../components/thread/AnswersList";
 import { getIdParam } from "../../common/util/helper";
 import UserContext from "../contexts/UserContext";
-import { useGetAnswersQuery, useGetQuestionQuery, useCreateAnswerMutation } from "../../features/api/apiSlice";
+import { useGetQuestionQuery } from "../../features/api/questionSlice";
+import { useGetAnswersQuery, useCreateAnswerMutation } from "../../features/api/answerSlice";
 
 import React, { useContext } from "react";
 import { Box, Container, Grid, Toolbar } from "@mui/material";

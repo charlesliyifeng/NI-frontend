@@ -1,7 +1,7 @@
 import ForumOverview from "../components/forum/ForumOverview";
 import useQueryParams from "../../common/hooks/useQueryParams.hook";
 import QuestionsList from "../components/forum/QuestionsList";
-import { useGetQuestionsQuery } from "../../features/api/apiSlice";
+import { useGetQuestionsQuery } from "../../features/api/questionSlice";
 
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";

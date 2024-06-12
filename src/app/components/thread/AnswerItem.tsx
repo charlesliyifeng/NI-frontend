@@ -5,7 +5,7 @@ import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
 import { Dictionary } from "../../../common/util/structs";
 import UserContext from "../../contexts/UserContext";
-import { useDeleteAnswerMutation, useUpdateAnswerMutation } from "../../../features/api/apiSlice";
+import { useDeleteAnswerMutation, useUpdateAnswerMutation } from "../../../features/api/answerSlice";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";

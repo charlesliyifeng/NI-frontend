@@ -1,7 +1,7 @@
 import { Question, newQuestion } from "../types/Question";
 import QuestionForm from "../components/thread/QuestionForm";
 import UserContext from "../contexts/UserContext";
-import { useCreateQuestionMutation } from "../../features/api/apiSlice";
+import { useCreateQuestionMutation } from "../../features/api/questionSlice";
 
 import React, { useState, useContext } from "react";
 import { Box, Container, Toolbar, Card, CardContent, Typography } from "@mui/material";
