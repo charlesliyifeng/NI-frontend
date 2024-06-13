@@ -50,7 +50,7 @@ const Solution: React.FC = () => {
                     marginBottom: 4,
                     overflowY: "auto",
                     maxHeight: "75vh",
-                    boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+                    boxShadow: "0 4px 8px rgba(0,0,0,0.3)",
                     background: "#ffffff",
                 }}
             >
@@ -77,11 +77,11 @@ const Solution: React.FC = () => {
                             variant="h6"
                             sx={{ fontFamily: "Roboto, sans-serif", color: "#00796b", fontWeight: "bold" }}
                         >
-                            You asked:
+                            {index == 0 ? "You asked:" : "Add-on question " + index}
                         </Typography>
                         <Typography
                             variant="body1"
-                            sx={{ fontFamily: "Roboto, sans-serif", color: "#555", marginBottom: 1 }}
+                            sx={{ fontFamily: "Roboto, sans-serif", color: "#222", marginBottom: 1 }}
                         >
                             {conv.question}
                         </Typography>
@@ -92,10 +92,10 @@ const Solution: React.FC = () => {
                         >
                             Answer:
                         </Typography>
-                        <Typography variant="body1" sx={{ fontFamily: "Roboto, sans-serif", color: "#777" }}>
+                        <Typography variant="body1" sx={{ fontFamily: "Roboto, sans-serif", color: "#666" }}>
                             {conv.answer}
                         </Typography>
-                        {index < conversation.length - 1 && <Divider sx={{ marginY: 2 }} />}
+                        {index < conversation.length - 1 && <Divider sx={{ marginY: 5 }} />}
                     </Box>
                 ))}
             </Paper>
