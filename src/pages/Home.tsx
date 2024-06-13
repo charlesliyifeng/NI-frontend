@@ -86,7 +86,12 @@ const Home: React.FC = () => {
                     multiline
                     sx={{ width: "80ch" }}
                 />
-                <Button color="primary" endIcon={<SendIcon />} onClick={handleEnterClick}></Button>
+                <Button
+                    color="primary"
+                    endIcon={<SendIcon />}
+                    onClick={handleEnterClick}
+                    disabled={enteredText.trim() === ""}
+                ></Button>
             </Box>
             <Box display="flex" flexDirection="column" gap={2}>
                 <Button

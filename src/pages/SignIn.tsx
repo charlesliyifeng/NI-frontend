@@ -33,7 +33,7 @@ const SignIn: React.FC = () => {
             alignItems="center"
             justifyContent="center"
             height="100vh"
-            sx={{ bgcolor: "#E9FAFF" }}
+            sx={{ bgcolor: "#E8FDEA" }}
         >
             <Typography
                 variant="h3"
