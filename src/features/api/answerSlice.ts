@@ -24,7 +24,7 @@ const answerApi = apiSlice.injectEndpoints({
         }),
         createAnswer: build.mutation<number, Answer>({
             query: (answer) => ({
-                url: `/NI-api/answers`,
+                url: `/NI-api/question/${answer.questionId}/answers`,
                 method: "POST",
                 data: answerSerializer.serialize(answer),
             }),

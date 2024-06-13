@@ -51,7 +51,7 @@ const SignUp: React.FC = () => {
             alignItems="center"
             justifyContent="center"
             height="100vh"
-            sx={{ bgcolor: "#E9FAFF" }}
+            sx={{ bgcolor: "#E8FDEA" }}
         >
             <IconButton onClick={() => navigate("/SignIn")} sx={{ position: "absolute", top: 20, left: 20 }}>
                 <ArrowBackIcon />
