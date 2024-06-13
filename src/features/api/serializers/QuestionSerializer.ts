@@ -24,7 +24,7 @@ class QuestionSerializer extends Serializer<Question> {
             userVote: 0,
             answersCount: data.answers_count,
             accepted: data.accepted_answer,
-            views: 0,
+            views: data.views,
             tags: [],
             comments: [],
         };
