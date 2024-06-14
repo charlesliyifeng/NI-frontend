@@ -2,10 +2,16 @@ import AnswerForm from "./AnswerForm";
 import { Answer } from "../../types/Answer";
 import UserAvatar from "../generic/UserAvatar";
 import UserName from "../generic/UserName";
+import IconText from "../generic/IconText";
+import VoteDisplay from "../generic/VoteDisplay";
 import BasicMenu from "../generic/BasicMenu";
 import { Dictionary } from "../../../common/util/structs";
 import UserContext from "../../contexts/UserContext";
-import { useDeleteAnswerMutation, useUpdateAnswerMutation } from "../../../features/api/answerSlice";
+import {
+    useDeleteAnswerMutation,
+    useUpdateAnswerMutation,
+    useVoteAnswerMutation,
+} from "../../../features/api/answerSlice";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -13,13 +19,16 @@ import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
+import DoneIcon from "@mui/icons-material/Done";
 import React, { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface AnswerItemProps {
     answer: Answer;
 }
 
 const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
+    const navigate = useNavigate();
     const { user } = useContext(UserContext);
     const [editMode, setEditMode] = useState<boolean>(false);
     const [localAnswer, setlocalAnswer] = useState<Answer>(answer);
@@ -27,6 +36,7 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
 
     const [deleteAnswer, { isLoading: loadingDeleteAnswer }] = useDeleteAnswerMutation();
     const [updateAnswer, { isLoading: loadingUpdateAnswer }] = useUpdateAnswerMutation();
+    const [voteAnswer, { isLoading: loadingVoteAnswer }] = useVoteAnswerMutation();
 
     async function handleDelete() {
         if (!loadingDeleteAnswer) {
@@ -54,6 +64,20 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
             try {
                 await updateAnswer(localAnswer).unwrap();
                 setEditMode(false);
+            } catch (error) {
+                console.log(error);
+            }
+        }
+    }
+
+    async function handleVote(vote: number) {
+        if (user.id === -1) {
+            navigate("/signin");
+            return;
+        }
+        if (!loadingVoteAnswer) {
+            try {
+                await voteAnswer({ id: answer.id, vote: vote }).unwrap();
             } catch (error) {
                 console.log(error);
             }
@@ -97,10 +121,10 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
                 )}
             </CardContent>
             <CardActions sx={{ display: "grid", p: 1 }}>
-                {/* votes */}
-                <Stack direction={"row"} spacing={3} color={"dimgray"} p={1}>
-                    <Typography variant="body2">{answer.votes.toString()} votes</Typography>
-                    <Typography variant="body2">{answer.accepted ? "Accepted" : ""}</Typography>
+                {/* votes, accepted */}
+                <Stack direction={"row"} spacing={3} color={"dimgray"} alignItems={"center"} p={1}>
+                    <VoteDisplay votes={answer.votes} currentVote={answer.userVote} onVote={handleVote} />
+                    {answer.accepted && <IconText icon={<DoneIcon color="success" />} text={"Accepted"} />}
                 </Stack>
             </CardActions>
         </Card>

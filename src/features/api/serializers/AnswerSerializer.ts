@@ -20,8 +20,8 @@ class AnswerSerializer extends Serializer<Answer> {
             author: newUser(data.user.id, data.user.username),
             createdAt: data.timestamp,
             updatedAt: data.updated,
-            votes: 0,
-            userVote: 0,
+            votes: data.votes,
+            userVote: data.current_user_vote,
             comments: [],
             accepted: data.accepted,
         };
