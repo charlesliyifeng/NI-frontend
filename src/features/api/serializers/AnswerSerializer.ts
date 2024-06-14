@@ -5,7 +5,7 @@ import { Answer } from "../../../app/types/Answer";
 import { newUser } from "../../../app/types/User";
 
 class AnswerSerializer extends Serializer<Answer> {
-    public serialize(answer: Answer) {
+    public serialize(answer: Partial<Answer>) {
         return {
             body: answer.body,
             accepted: answer.accepted,

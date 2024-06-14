@@ -4,6 +4,7 @@
 import AnswerSerializer from "./serializers/AnswerSerializer";
 import { apiSlice } from "./apiSlice";
 import { Answer } from "../../app/types/Answer";
+import { WithRequired } from "../../common/util/types";
 
 const answerSerializer = new AnswerSerializer();
 
@@ -39,9 +40,20 @@ const answerApi = apiSlice.injectEndpoints({
             }),
             invalidatesTags: (result, error, arg) => [{ type: "Answer", id: arg.id }],
         }),
-        deleteAnswer: build.mutation<void, number>({
-            query: (id) => ({ url: `/NI-api/answer/${id}`, method: "DELETE" }),
-            invalidatesTags: ["Answer"],
+        acceptAnswer: build.mutation<void, Answer>({
+            query: (answer) => ({
+                url: `/NI-api/answer/${answer.id}/`,
+                method: "PATCH",
+                data: { accepted: answer.accepted },
+            }),
+            invalidatesTags: (result, error, arg) => [
+                { type: "Question", id: arg.questionId },
+                { type: "Answer", id: arg.id },
+            ],
+        }),
+        deleteAnswer: build.mutation<void, Answer>({
+            query: (answer) => ({ url: `/NI-api/answer/${answer.id}`, method: "DELETE" }),
+            invalidatesTags: (result, error, arg) => ["Answer", { type: "Question", id: arg.questionId }],
         }),
         voteAnswer: build.mutation<void, { answer: Answer; vote: number }>({
             query: ({ answer, vote }) => ({
@@ -80,6 +92,7 @@ export const {
     useGetAnswerQuery,
     useCreateAnswerMutation,
     useUpdateAnswerMutation,
+    useAcceptAnswerMutation,
     useDeleteAnswerMutation,
     useVoteAnswerMutation,
 } = answerApi;

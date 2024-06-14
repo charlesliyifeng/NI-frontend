@@ -7,7 +7,7 @@ import VoteDisplay from "../generic/VoteDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
 import UserContext from "../../contexts/UserContext";
-import { Dictionary } from "../../../common/util/structs";
+import { Dictionary } from "../../../common/util/types";
 import {
     useDeleteQuestionMutation,
     useUpdateQuestionMutation,
@@ -87,14 +87,14 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
         }
     }
 
-    const options: Dictionary<() => void> =
-        user.id === author.id
-            ? {
-                  Save: () => console.log("Save"),
-                  Edit: handleEdit,
-                  Delete: handleDelete,
-              }
-            : { Save: () => console.log("Save") };
+    const options: Dictionary<() => void> = {
+        Save: () => console.log("Save"),
+    };
+
+    if (user.id === author.id) {
+        options.Edit = handleEdit;
+        options.Delete = handleDelete;
+    }
 
     const questionContent = (
         <>

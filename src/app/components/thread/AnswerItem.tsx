@@ -1,16 +1,18 @@
 import AnswerForm from "./AnswerForm";
 import { Answer } from "../../types/Answer";
+import { Question } from "../../types/Question";
 import UserAvatar from "../generic/UserAvatar";
 import UserName from "../generic/UserName";
 import IconText from "../generic/IconText";
 import VoteDisplay from "../generic/VoteDisplay";
 import BasicMenu from "../generic/BasicMenu";
-import { Dictionary } from "../../../common/util/structs";
+import { Dictionary } from "../../../common/util/types";
 import UserContext from "../../contexts/UserContext";
 import {
     useDeleteAnswerMutation,
     useUpdateAnswerMutation,
     useVoteAnswerMutation,
+    useAcceptAnswerMutation,
 } from "../../../features/api/answerSlice";
 
 import Card from "@mui/material/Card";
@@ -25,9 +27,10 @@ import { useNavigate } from "react-router-dom";
 
 interface AnswerItemProps {
     answer: Answer;
+    question: Question;
 }
 
-const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
+const AnswerItem: React.FC<AnswerItemProps> = ({ answer, question }) => {
     const navigate = useNavigate();
     const { user } = useContext(UserContext);
     const [editMode, setEditMode] = useState<boolean>(false);
@@ -37,12 +40,13 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
     const [deleteAnswer, { isLoading: loadingDeleteAnswer }] = useDeleteAnswerMutation();
     const [updateAnswer, { isLoading: loadingUpdateAnswer }] = useUpdateAnswerMutation();
     const [voteAnswer, { isLoading: loadingVoteAnswer }] = useVoteAnswerMutation();
+    const [acceptAnswer, { isLoading: loadingAcceptAnswer }] = useAcceptAnswerMutation();
 
     async function handleDelete() {
         if (!loadingDeleteAnswer) {
             try {
                 console.log("Deleting answer");
-                await deleteAnswer(answer.id).unwrap();
+                await deleteAnswer(answer).unwrap();
             } catch (error) {
                 console.log(error);
             }
@@ -84,14 +88,32 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
         }
     }
 
-    const options: Dictionary<() => void> =
-        user.id === author.id
-            ? {
-                  Save: () => console.log("Save"),
-                  Edit: handleEdit,
-                  Delete: handleDelete,
-              }
-            : { Save: () => console.log("Save") };
+    function handleAccept(accept: boolean) {
+        if (!loadingAcceptAnswer) {
+            try {
+                acceptAnswer({ ...answer, accepted: accept });
+            } catch (error) {
+                console.log(error);
+            }
+        }
+    }
+
+    const options: Dictionary<() => void> = {
+        Save: () => console.log("Save"),
+    };
+
+    if (user.id === author.id) {
+        options.Edit = handleEdit;
+        options.Delete = handleDelete;
+    }
+
+    if (user.id === question.author.id) {
+        if (!question.accepted) {
+            options.Accept = () => handleAccept(true);
+        } else if (answer.accepted) {
+            options.Unaccept = () => handleAccept(false);
+        }
+    }
 
     const answerContent = (
         <Typography variant="body1" sx={{ fontSize: 18 }}>

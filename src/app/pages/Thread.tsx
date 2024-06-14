@@ -73,7 +73,7 @@ const Thread: React.FC = () => {
 
                     {/* Answers List */}
                     <Grid item xs={12}>
-                        <AnswersList answers={answers} />
+                        <AnswersList answers={answers} question={question} />
                     </Grid>
                 </Grid>
             </Container>
