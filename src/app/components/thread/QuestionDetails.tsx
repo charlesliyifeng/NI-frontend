@@ -80,7 +80,7 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
         }
         if (!loadingVoteQuestion) {
             try {
-                voteQuestion({ id: question.id, vote: vote }).unwrap();
+                voteQuestion({ question, vote }).unwrap();
             } catch (error) {
                 console.log(error);
             }

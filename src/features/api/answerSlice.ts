@@ -43,13 +43,33 @@ const answerApi = apiSlice.injectEndpoints({
             query: (id) => ({ url: `/NI-api/answer/${id}`, method: "DELETE" }),
             invalidatesTags: ["Answer"],
         }),
-        voteAnswer: build.mutation<void, { id: number; vote: number }>({
-            query: ({ id, vote }) => ({
-                url: `/NI-api/answer/${id}/${vote > 0 ? "like" : "dislike"}`,
+        voteAnswer: build.mutation<void, { answer: Answer; vote: number }>({
+            query: ({ answer, vote }) => ({
+                url: `/NI-api/answer/${answer.id}/${vote > 0 ? "like" : "dislike"}`,
                 method: "POST",
                 data: { vote },
             }),
-            invalidatesTags: (result, error, arg) => [{ type: "Answer", id: arg.id }],
+            async onQueryStarted({ answer, vote }, { dispatch, queryFulfilled }) {
+                const patchResult = dispatch(
+                    answerApi.util.updateQueryData("getAnswers", answer.questionId, (answers) => {
+                        const ans: Answer | undefined = answers.find((ans) => ans.id === answer.id);
+                        if (ans) {
+                            ans.votes -= ans.userVote;
+                            if (vote === ans.userVote) {
+                                ans.userVote = 0;
+                            } else {
+                                ans.votes += vote;
+                                ans.userVote = vote;
+                            }
+                        }
+                    }),
+                );
+                try {
+                    await queryFulfilled;
+                } catch {
+                    patchResult.undo();
+                }
+            },
         }),
     }),
     overrideExisting: false,

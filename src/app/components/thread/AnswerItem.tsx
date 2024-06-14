@@ -77,7 +77,7 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer }) => {
         }
         if (!loadingVoteAnswer) {
             try {
-                await voteAnswer({ id: answer.id, vote: vote }).unwrap();
+                await voteAnswer({ answer, vote }).unwrap();
             } catch (error) {
                 console.log(error);
             }
