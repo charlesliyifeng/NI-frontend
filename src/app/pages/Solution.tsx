@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Box, Typography, Paper, Divider, TextField, IconButton } from "@mui/material";
+import React, { useState, useEffect, useRef } from "react";
+import { Box, Typography, Paper, Divider, TextField, IconButton, Button } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 import SendIcon from "@mui/icons-material/Send";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -16,6 +16,7 @@ const Solution: React.FC = () => {
         },
     ]);
     const [currentQuestion, setCurrentQuestion] = useState("");
+    const lastElementRef = useRef<HTMLDivElement | null>(null);
 
     const handleSendQuestion = () => {
         if (currentQuestion.trim() === "") return;
@@ -26,6 +27,16 @@ const Solution: React.FC = () => {
         setConversation([...conversation, { question: currentQuestion, answer: newAnswer }]);
         setCurrentQuestion("");
     };
+
+    const handleAskInForum = () => {
+        navigate("/question/new", { state: { enteredText: conversation[0].question } });
+    };
+
+    useEffect(() => {
+        if (lastElementRef.current) {
+            lastElementRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [conversation]);
 
     return (
         <Box
@@ -72,12 +83,16 @@ const Solution: React.FC = () => {
                 </Typography>
                 <Divider sx={{ marginBottom: 2 }} />
                 {conversation.map((conv, index) => (
-                    <Box key={index} sx={{ marginBottom: 2 }}>
+                    <Box
+                        key={index}
+                        sx={{ marginBottom: 2 }}
+                        ref={index === conversation.length - 1 ? lastElementRef : null}
+                    >
                         <Typography
                             variant="h6"
                             sx={{ fontFamily: "Roboto, sans-serif", color: "#00796b", fontWeight: "bold" }}
                         >
-                            {index == 0 ? "You asked:" : "Add-on question " + index}
+                            {index === 0 ? "You asked:" : `Add-on question ${index}`}
                         </Typography>
                         <Typography
                             variant="body1"
@@ -98,6 +113,14 @@ const Solution: React.FC = () => {
                         {index < conversation.length - 1 && <Divider sx={{ marginY: 5 }} />}
                     </Box>
                 ))}
+                <Button
+                    variant="contained"
+                    color="secondary"
+                    onClick={handleAskInForum}
+                    sx={{ marginTop: 2, alignSelf: "center" }}
+                >
+                    Ask in Forum
+                </Button>
             </Paper>
             <Paper
                 elevation={10}
