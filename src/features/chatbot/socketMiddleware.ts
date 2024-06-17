@@ -1,0 +1,70 @@
+/* eslint @typescript-eslint/no-explicit-any: 0 */
+/* eslint @typescript-eslint/no-unused-vars: 0 */
+
+import { addMessage, appendToLastMessage, setIsLoading } from "./messagesSlice";
+import { Socket } from "../../common/utils/Socket";
+import { Middleware, nanoid } from "@reduxjs/toolkit";
+
+export const makeSocketMiddleware = (socket: Socket) => {
+    const socketMiddleware: Middleware = (params) => (next) => (action) => {
+        const { dispatch, getState } = params;
+        const { type, payload } = action as { type: string; payload: any };
+
+        function handleSocketOpen(event: Event) {
+            console.log("WebSocket connected!");
+        }
+
+        function handleSocketMessage(response: any) {
+            const data = JSON.parse(response.data);
+            const id = nanoid();
+            const sender = data.name as string;
+
+            // Handle different types of events from the WebSocket
+            if (data.event === "on_parser_start") {
+                // When a new stream starts
+                dispatch(addMessage({ id: id, message: "", user: sender }));
+            } else if (data.event === "on_parser_stream") {
+                // During a stream, appending new chunks of data
+                dispatch(appendToLastMessage(data.message));
+            } else if (data.event === "on_parser_end") {
+                // When a stream ends
+                dispatch(setIsLoading(false));
+            }
+        }
+
+        function handleSocketClose(event: CloseEvent) {
+            console.log(`WebSocket is closed now. Code: ${event.code}, Reason: ${event.reason}`);
+        }
+
+        function handleSocketError(event: Event) {
+            console.error("WebSocket error observed:", event);
+        }
+
+        switch (type) {
+            case "chatbotSocket/connect":
+                socket.on("open", handleSocketOpen);
+                socket.on("message", handleSocketMessage);
+                socket.on("close", handleSocketClose);
+                socket.on("error", handleSocketError);
+                socket.connect();
+                break;
+
+            case "chatbotSocket/disconnect":
+                socket.reset();
+                break;
+
+            case "chatbotSocket/send":
+                socket.send(payload);
+                dispatch(addMessage(payload));
+                dispatch(setIsLoading(true));
+                break;
+
+            default:
+                break;
+        }
+
+        return next(action);
+    };
+
+    return socketMiddleware;
+};

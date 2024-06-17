@@ -9,6 +9,7 @@ import Profile from "./pages/Profile";
 import Thread from "./pages/Thread";
 import AskQuestion from "./pages/AskQuestion";
 import ForgetPassword from "./pages/ForgetPassword";
+import Chat from "./pages/Chat";
 import ForumPageLayout from "./templates/ForumPageLayout";
 import { getCurrentUser } from "../features/api/userSlice";
 
@@ -59,6 +60,7 @@ const App: React.FC = () => {
                         <Route index element={<Thread />} />
                     </Route>
                 </Route>
+                <Route path="chat" element={<Chat />} />
             </Route>,
         ),
     );
