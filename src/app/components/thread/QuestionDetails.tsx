@@ -7,7 +7,7 @@ import VoteDisplay from "../generic/VoteDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
 import UserContext from "../../contexts/UserContext";
-import { Dictionary } from "../../../common/util/types";
+import { Dictionary } from "../../../common/utils/types";
 import {
     useDeleteQuestionMutation,
     useUpdateQuestionMutation,

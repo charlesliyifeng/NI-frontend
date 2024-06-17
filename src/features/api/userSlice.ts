@@ -5,7 +5,7 @@ import api from "./api";
 import { apiSlice } from "./apiSlice";
 import store from "../../app/store";
 import { User } from "../../app/types/User";
-import { Tokens, TokenManager } from "../../common/util/TokenManager";
+import { Tokens, TokenManager } from "../../common/utils/TokenManager";
 
 export interface SigninData {
     email: string;

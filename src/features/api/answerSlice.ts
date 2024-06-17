@@ -4,7 +4,7 @@
 import AnswerSerializer from "./serializers/AnswerSerializer";
 import { apiSlice } from "./apiSlice";
 import { Answer } from "../../app/types/Answer";
-import { WithRequired } from "../../common/util/types";
+import { WithRequired } from "../../common/utils/types";
 
 const answerSerializer = new AnswerSerializer();
 

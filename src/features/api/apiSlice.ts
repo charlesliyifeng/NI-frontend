@@ -6,7 +6,8 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import type { BaseQueryFn } from "@reduxjs/toolkit/query";
 import type { AxiosRequestConfig, AxiosError } from "axios";
 
-const BACKEND_URL = "https://natural-intelligence-natural-intelligence-f5f122e7.koyeb.app";
+const BACKEND_URL = "http://localhost:8000";
+// const BACKEND_URL = "https://natural-intelligence-natural-intelligence-f5f122e7.koyeb.app";
 
 const axiosBaseQuery =
     (

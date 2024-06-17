@@ -6,7 +6,7 @@ import UserName from "../generic/UserName";
 import IconText from "../generic/IconText";
 import VoteDisplay from "../generic/VoteDisplay";
 import BasicMenu from "../generic/BasicMenu";
-import { Dictionary } from "../../../common/util/types";
+import { Dictionary } from "../../../common/utils/types";
 import UserContext from "../../contexts/UserContext";
 import {
     useDeleteAnswerMutation,
