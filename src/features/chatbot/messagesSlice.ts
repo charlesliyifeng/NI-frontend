@@ -14,7 +14,7 @@ interface MessagesState {
 
 const initialState: MessagesState = {
     messages: [],
-    isLoading: false,
+    isLoading: true,
 };
 
 export const messagesSlice = createSlice({

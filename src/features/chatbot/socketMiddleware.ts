@@ -1,7 +1,7 @@
 /* eslint @typescript-eslint/no-explicit-any: 0 */
 /* eslint @typescript-eslint/no-unused-vars: 0 */
 
-import { addMessage, appendToLastMessage, setIsLoading } from "./messagesSlice";
+import { addMessage, appendToLastMessage, setIsLoading, setMessages } from "./messagesSlice";
 import { Socket } from "../../common/utils/Socket";
 import { Middleware, nanoid } from "@reduxjs/toolkit";
 
@@ -12,6 +12,7 @@ export const makeSocketMiddleware = (socket: Socket) => {
 
         function handleSocketOpen(event: Event) {
             console.log("WebSocket connected!");
+            dispatch(setIsLoading(false));
         }
 
         function handleSocketMessage(response: any) {
@@ -34,10 +35,12 @@ export const makeSocketMiddleware = (socket: Socket) => {
 
         function handleSocketClose(event: CloseEvent) {
             console.log(`WebSocket is closed now. Code: ${event.code}, Reason: ${event.reason}`);
+            dispatch(setIsLoading(true));
         }
 
         function handleSocketError(event: Event) {
             console.error("WebSocket error observed:", event);
+            dispatch(setIsLoading(true));
         }
 
         switch (type) {
@@ -51,6 +54,7 @@ export const makeSocketMiddleware = (socket: Socket) => {
 
             case "chatbotSocket/disconnect":
                 socket.reset();
+                dispatch(setMessages([]));
                 break;
 
             case "chatbotSocket/send":
@@ -68,3 +72,15 @@ export const makeSocketMiddleware = (socket: Socket) => {
 
     return socketMiddleware;
 };
+
+export function connectSocket() {
+    return { type: "chatbotSocket/connect" };
+}
+
+export function disconnectSocket() {
+    return { type: "chatbotSocket/disconnect" };
+}
+
+export function sendMessage(message: string, user: string) {
+    return { type: "chatbotSocket/send", payload: { id: nanoid(), message: message, user: user } };
+}

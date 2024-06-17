@@ -1,31 +1,85 @@
-import React, { useState } from "react";
+import { useAppDispatch, useAppSelector } from "../hooks";
+import { connectSocket, disconnectSocket, sendMessage } from "../../features/chatbot/socketMiddleware";
+
+import React, { useState, useRef, useEffect } from "react";
 import { Box, Typography, Paper, Divider, TextField, IconButton } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 import SendIcon from "@mui/icons-material/Send";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import type { Message } from "../../features/chatbot/messagesSlice";
 
 const Solution: React.FC = () => {
     const location = useLocation();
     const navigate = useNavigate();
-    const { enteredText } = location.state as { enteredText: string };
+    const enteredText: string = location.state ? location.state.enteredText : "";
+    const [currentQuestion, setCurrentQuestion] = useState(enteredText);
+    const messagesEndRef = useRef<HTMLDivElement>(null);
 
-    const [conversation, setConversation] = useState([
-        {
-            question: enteredText,
-            answer: "I like your question but I'm not answering you. To find out why, ask me again below.",
-        },
-    ]);
-    const [currentQuestion, setCurrentQuestion] = useState("");
+    const dispatch = useAppDispatch();
+    const { messages, isLoading } = useAppSelector((state) => state.messages);
 
-    const handleSendQuestion = () => {
-        if (currentQuestion.trim() === "") return;
+    // Effect hook to setup and cleanup the WebSocket connection
+    useEffect(() => {
+        // Setup WebSocket on component mount
+        dispatch(connectSocket());
 
-        //call api to generate solutions
-        const newAnswer = "Good question, but I'm not smart enough to answer you yet";
+        return () => {
+            // Cleanup WebSocket on component unmount
+            dispatch(disconnectSocket());
+        };
+    }, []);
 
-        setConversation([...conversation, { question: currentQuestion, answer: newAnswer }]);
+    // Effect hook to auto-scroll to the latest message
+    useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, [messages]);
+
+    function handleSendQuestion(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        if (currentQuestion.trim() === "" || isLoading) return;
+
+        // send message through websocket
+        dispatch(sendMessage(currentQuestion, "You"));
         setCurrentQuestion("");
-    };
+    }
+
+    // function to render each message
+    function renderMessage(message: Message, index: number) {
+        if (message.user === "You") {
+            return (
+                <Box key={index}>
+                    <Typography
+                        variant="h6"
+                        sx={{ fontFamily: "Roboto, sans-serif", color: "#00796b", fontWeight: "bold" }}
+                    >
+                        {index == 0 ? "You asked:" : "Add-on question " + index}
+                    </Typography>
+                    <Typography
+                        variant="body1"
+                        sx={{ fontFamily: "Roboto, sans-serif", color: "#222", marginBottom: 1 }}
+                    >
+                        {message.message}
+                    </Typography>
+                    <Divider sx={{ marginBottom: 1 }} />
+                </Box>
+            );
+        } else {
+            return (
+                <Box key={index}>
+                    <Typography
+                        variant="h6"
+                        sx={{ fontFamily: "Roboto, sans-serif", color: "#00796b", fontWeight: "bold" }}
+                    >
+                        Answer:
+                    </Typography>
+                    <Typography variant="body1" sx={{ fontFamily: "Roboto, sans-serif", color: "#666" }}>
+                        {message.message}
+                    </Typography>
+                    {index < messages.length - 1 && <Divider sx={{ marginY: 5 }} />}
+                </Box>
+            );
+        }
+    }
 
     return (
         <Box
@@ -71,33 +125,8 @@ const Solution: React.FC = () => {
                     Solutions generated from Natural Intelligence
                 </Typography>
                 <Divider sx={{ marginBottom: 2 }} />
-                {conversation.map((conv, index) => (
-                    <Box key={index} sx={{ marginBottom: 2 }}>
-                        <Typography
-                            variant="h6"
-                            sx={{ fontFamily: "Roboto, sans-serif", color: "#00796b", fontWeight: "bold" }}
-                        >
-                            {index == 0 ? "You asked:" : "Add-on question " + index}
-                        </Typography>
-                        <Typography
-                            variant="body1"
-                            sx={{ fontFamily: "Roboto, sans-serif", color: "#222", marginBottom: 1 }}
-                        >
-                            {conv.question}
-                        </Typography>
-                        <Divider sx={{ marginBottom: 1 }} />
-                        <Typography
-                            variant="h6"
-                            sx={{ fontFamily: "Roboto, sans-serif", color: "#00796b", fontWeight: "bold" }}
-                        >
-                            Answer:
-                        </Typography>
-                        <Typography variant="body1" sx={{ fontFamily: "Roboto, sans-serif", color: "#666" }}>
-                            {conv.answer}
-                        </Typography>
-                        {index < conversation.length - 1 && <Divider sx={{ marginY: 5 }} />}
-                    </Box>
-                ))}
+                {messages.map((msg, index) => renderMessage(msg, index))}
+                <div ref={messagesEndRef} /> {/* Invisible element to help scroll into view */}
             </Paper>
             <Paper
                 elevation={10}
@@ -113,6 +142,10 @@ const Solution: React.FC = () => {
                     bgcolor: "#ffffff",
                     boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
                 }}
+                component="form"
+                noValidate
+                autoComplete="off"
+                onSubmit={handleSendQuestion}
             >
                 <TextField
                     fullWidth
@@ -120,14 +153,9 @@ const Solution: React.FC = () => {
                     placeholder="Ask another question..."
                     value={currentQuestion}
                     onChange={(e) => setCurrentQuestion(e.target.value)}
-                    onKeyPress={(e) => {
-                        if (e.key === "Enter" && currentQuestion.trim() !== "") {
-                            handleSendQuestion();
-                        }
-                    }}
                     sx={{ marginRight: 2 }}
                 />
-                <IconButton color="primary" onClick={handleSendQuestion} disabled={currentQuestion.trim() === ""}>
+                <IconButton color="primary" type="submit" disabled={currentQuestion.trim() === "" || isLoading}>
                     <SendIcon />
                 </IconButton>
             </Paper>
