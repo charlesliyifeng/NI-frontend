@@ -2,7 +2,7 @@ import { newAnswer } from "../types/Answer";
 import QuestionDetails from "../components/thread/QuestionDetails";
 import YourAnswer from "../components/thread/YourAnswer";
 import AnswersList from "../components/thread/AnswersList";
-import { getIdParam } from "../../common/util/helper";
+import { getIdParam } from "../../common/utils/helper";
 import UserContext from "../contexts/UserContext";
 import { useGetQuestionQuery } from "../../features/api/questionSlice";
 import { useGetAnswersQuery, useCreateAnswerMutation } from "../../features/api/answerSlice";
@@ -73,7 +73,7 @@ const Thread: React.FC = () => {
 
                     {/* Answers List */}
                     <Grid item xs={12}>
-                        <AnswersList answers={answers} />
+                        <AnswersList answers={answers} question={question} />
                     </Grid>
                 </Grid>
             </Container>

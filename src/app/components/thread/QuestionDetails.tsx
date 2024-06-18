@@ -3,11 +3,16 @@ import { Question } from "../../types/Question";
 import UserAvatar from "../generic/UserAvatar";
 import IconText from "../generic/IconText";
 import TagDisplay from "../generic/TagDisplay";
+import VoteDisplay from "../generic/VoteDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
 import UserContext from "../../contexts/UserContext";
-import { Dictionary } from "../../../common/util/structs";
-import { useDeleteQuestionMutation, useUpdateQuestionMutation } from "../../../features/api/questionSlice";
+import { Dictionary } from "../../../common/utils/types";
+import {
+    useDeleteQuestionMutation,
+    useUpdateQuestionMutation,
+    useVoteQuestionMutation,
+} from "../../../features/api/questionSlice";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -33,6 +38,7 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
 
     const [deleteQuestion, { isLoading: loadingDeleteQuestion }] = useDeleteQuestionMutation();
     const [updateQuestion, { isLoading: loadingUpdateQuestion }] = useUpdateQuestionMutation();
+    const [voteQuestion, { isLoading: loadingVoteQuestion }] = useVoteQuestionMutation();
 
     async function handleDelete() {
         if (!loadingDeleteQuestion) {
@@ -67,14 +73,28 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
         }
     }
 
-    const options: Dictionary<() => void> =
-        user.id === author.id
-            ? {
-                  Save: () => console.log("Save"),
-                  Edit: handleEdit,
-                  Delete: handleDelete,
-              }
-            : { Save: () => console.log("Save") };
+    async function handleVote(vote: number) {
+        if (user.id === -1) {
+            navigate("/signin");
+            return;
+        }
+        if (!loadingVoteQuestion) {
+            try {
+                voteQuestion({ question, vote }).unwrap();
+            } catch (error) {
+                console.log(error);
+            }
+        }
+    }
+
+    const options: Dictionary<() => void> = {
+        Save: () => console.log("Save"),
+    };
+
+    if (user.id === author.id) {
+        options.Edit = handleEdit;
+        options.Delete = handleDelete;
+    }
 
     const questionContent = (
         <>
@@ -113,7 +133,8 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
             </CardContent>
             <CardActions sx={{ display: "grid", p: 1 }}>
                 {/* votes, answers */}
-                <Stack direction={"row"} spacing={3} color={"dimgray"} p={1}>
+                <Stack direction={"row"} spacing={3} color={"dimgray"} alignItems={"center"} p={1}>
+                    <VoteDisplay votes={question.votes} onVote={handleVote} currentVote={question.userVote} />
                     <IconText
                         icon={<ChatIcon color={question.accepted ? "success" : "inherit"} />}
                         text={question.answersCount.toString()}

@@ -39,9 +39,48 @@ const answerApi = apiSlice.injectEndpoints({
             }),
             invalidatesTags: (result, error, arg) => [{ type: "Answer", id: arg.id }],
         }),
-        deleteAnswer: build.mutation<void, number>({
-            query: (id) => ({ url: `/NI-api/answer/${id}`, method: "DELETE" }),
-            invalidatesTags: ["Answer"],
+        acceptAnswer: build.mutation<void, Answer>({
+            query: (answer) => ({
+                url: `/NI-api/answer/${answer.id}/`,
+                method: "PATCH",
+                data: { accepted: answer.accepted },
+            }),
+            invalidatesTags: (result, error, arg) => [
+                { type: "Question", id: arg.questionId },
+                { type: "Answer", id: arg.id },
+            ],
+        }),
+        deleteAnswer: build.mutation<void, Answer>({
+            query: (answer) => ({ url: `/NI-api/answer/${answer.id}`, method: "DELETE" }),
+            invalidatesTags: (result, error, arg) => ["Answer", { type: "Question", id: arg.questionId }],
+        }),
+        voteAnswer: build.mutation<void, { answer: Answer; vote: number }>({
+            query: ({ answer, vote }) => ({
+                url: `/NI-api/answer/${answer.id}/${vote > 0 ? "like" : "dislike"}`,
+                method: "POST",
+                data: { vote },
+            }),
+            async onQueryStarted({ answer, vote }, { dispatch, queryFulfilled }) {
+                const patchResult = dispatch(
+                    answerApi.util.updateQueryData("getAnswers", answer.questionId, (answers) => {
+                        const ans: Answer | undefined = answers.find((ans) => ans.id === answer.id);
+                        if (ans) {
+                            ans.votes -= ans.userVote;
+                            if (vote === ans.userVote) {
+                                ans.userVote = 0;
+                            } else {
+                                ans.votes += vote;
+                                ans.userVote = vote;
+                            }
+                        }
+                    }),
+                );
+                try {
+                    await queryFulfilled;
+                } catch {
+                    patchResult.undo();
+                }
+            },
         }),
     }),
     overrideExisting: false,
@@ -52,5 +91,7 @@ export const {
     useGetAnswerQuery,
     useCreateAnswerMutation,
     useUpdateAnswerMutation,
+    useAcceptAnswerMutation,
     useDeleteAnswerMutation,
+    useVoteAnswerMutation,
 } = answerApi;

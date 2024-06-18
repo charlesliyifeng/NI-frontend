@@ -5,7 +5,7 @@ import { Answer } from "../../../app/types/Answer";
 import { newUser } from "../../../app/types/User";
 
 class AnswerSerializer extends Serializer<Answer> {
-    public serialize(answer: Answer) {
+    public serialize(answer: Partial<Answer>) {
         return {
             body: answer.body,
             accepted: answer.accepted,
@@ -20,8 +20,8 @@ class AnswerSerializer extends Serializer<Answer> {
             author: newUser(data.user.id, data.user.username),
             createdAt: data.timestamp,
             updatedAt: data.updated,
-            votes: 0,
-            userVote: 0,
+            votes: data.votes,
+            userVote: data.current_user_vote,
             comments: [],
             accepted: data.accepted,
         };

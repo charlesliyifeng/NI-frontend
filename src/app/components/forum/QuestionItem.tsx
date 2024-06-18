@@ -4,7 +4,7 @@ import IconText from "../generic/IconText";
 import TagDisplay from "../generic/TagDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
-import { formatViews } from "../../../common/util/helper";
+import { formatViews } from "../../../common/utils/helper";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";

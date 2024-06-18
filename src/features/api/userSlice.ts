@@ -3,8 +3,9 @@
 
 import api from "./api";
 import { apiSlice } from "./apiSlice";
+import store from "../../app/store";
 import { User } from "../../app/types/User";
-import { Tokens, TokenManager } from "../../common/util/TokenManager";
+import { Tokens, TokenManager } from "../../common/utils/TokenManager";
 
 export interface SigninData {
     email: string;
@@ -36,6 +37,7 @@ export const { useGetCurrentUserQuery, useCreateUserMutation, useDeleteUserMutat
 
 // signin / signout
 export async function signinUser(data: SigninData, remember = false): Promise<User> {
+    store.dispatch(apiSlice.util.resetApiState());
     const tokens = await getTokens(data);
     TokenManager.setToken(tokens, remember);
     return getCurrentUser();
@@ -43,6 +45,7 @@ export async function signinUser(data: SigninData, remember = false): Promise<Us
 
 export function signoutUser() {
     TokenManager.clearToken();
+    store.dispatch(apiSlice.util.resetApiState());
 }
 
 async function getTokens(data: SigninData): Promise<Tokens> {
