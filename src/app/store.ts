@@ -4,7 +4,8 @@ import { Socket } from "../common/utils/Socket";
 import { makeSocketMiddleware } from "../features/chatbot/socketMiddleware";
 import { configureStore } from "@reduxjs/toolkit";
 
-const socketMiddleware = makeSocketMiddleware(new Socket("ws://127.0.0.1:8000/ws/chat/"));
+const BACKEND_URL = process.env.REACT_APP_BACKEND_WS || "ws://localhost:8000";
+const socketMiddleware = makeSocketMiddleware(new Socket(`${BACKEND_URL}/ws/chat/`));
 
 const store = configureStore({
     reducer: {
