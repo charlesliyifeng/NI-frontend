@@ -43,6 +43,30 @@ const questionApi = apiSlice.injectEndpoints({
             query: (id) => ({ url: `/NI-api/question/${id}`, method: "DELETE" }),
             invalidatesTags: ["Question"],
         }),
+        voteQuestion: build.mutation<void, { question: Question; vote: number }>({
+            query: ({ question, vote }) => ({
+                url: `/NI-api/question/${question.id}/${vote > 0 ? "like" : "dislike"}`,
+                method: "POST",
+            }),
+            async onQueryStarted({ question, vote }, { dispatch, queryFulfilled }) {
+                const patchResult = dispatch(
+                    questionApi.util.updateQueryData("getQuestion", question.id, (q) => {
+                        q.votes -= q.userVote;
+                        if (vote === q.userVote) {
+                            q.userVote = 0;
+                        } else {
+                            q.votes += vote;
+                            q.userVote = vote;
+                        }
+                    }),
+                );
+                try {
+                    await queryFulfilled;
+                } catch {
+                    patchResult.undo();
+                }
+            },
+        }),
     }),
     overrideExisting: false,
 });
@@ -53,4 +77,5 @@ export const {
     useCreateQuestionMutation,
     useUpdateQuestionMutation,
     useDeleteQuestionMutation,
+    useVoteQuestionMutation,
 } = questionApi;

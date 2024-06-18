@@ -73,3 +73,5 @@ This project uses [MUI](https://mui.com/),
 
 This project was built using the following tutorials:
 - https://blog.theashishmaurya.me/handling-jwt-access-and-refresh-token-using-axios-in-react-app
+- https://medium.com/@m.moshek/streaming-llm-output-with-django-react-and-langchain-tutorial-2963275b4f9c
+- https://www.taniarascia.com/websockets-in-redux/
