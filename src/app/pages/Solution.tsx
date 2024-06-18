@@ -1,8 +1,9 @@
+
 import { useAppDispatch, useAppSelector } from "../hooks";
 import { connectSocket, disconnectSocket, sendMessage } from "../../features/chatbot/socketMiddleware";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Box, Typography, Paper, Divider, TextField, IconButton } from "@mui/material";
+import { Box, Typography, Paper, Divider, TextField, IconButton, Button } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 import SendIcon from "@mui/icons-material/Send";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -22,7 +23,6 @@ const Solution: React.FC = () => {
     useEffect(() => {
         // Setup WebSocket on component mount
         dispatch(connectSocket());
-
         return () => {
             // Cleanup WebSocket on component unmount
             dispatch(disconnectSocket());
@@ -81,6 +81,16 @@ const Solution: React.FC = () => {
         }
     }
 
+    const handleAskInForum = () => {
+        navigate("/question/new", { state: { enteredText: conversation[0].question } });
+    };
+
+    useEffect(() => {
+        if (lastElementRef.current) {
+            lastElementRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [conversation]);
+
     return (
         <Box
             display="flex"
@@ -127,6 +137,14 @@ const Solution: React.FC = () => {
                 <Divider sx={{ marginBottom: 2 }} />
                 {messages.map((msg, index) => renderMessage(msg, index))}
                 <div ref={messagesEndRef} /> {/* Invisible element to help scroll into view */}
+                <Button
+                    variant="contained"
+                    color="secondary"
+                    onClick={handleAskInForum}
+                    sx={{ marginTop: 2, alignSelf: "center" }}
+                >
+                    Ask in Forum
+                </Button>
             </Paper>
             <Paper
                 elevation={10}
