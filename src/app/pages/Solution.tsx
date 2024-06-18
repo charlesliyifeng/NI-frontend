@@ -1,4 +1,3 @@
-
 import { useAppDispatch, useAppSelector } from "../hooks";
 import { connectSocket, disconnectSocket, sendMessage } from "../../features/chatbot/socketMiddleware";
 
@@ -82,14 +81,14 @@ const Solution: React.FC = () => {
     }
 
     const handleAskInForum = () => {
-        navigate("/question/new", { state: { enteredText: conversation[0].question } });
+        navigate("/question/new", { state: { enteredText: enteredText } });
     };
 
     useEffect(() => {
-        if (lastElementRef.current) {
-            lastElementRef.current.scrollIntoView({ behavior: "smooth" });
+        if (messagesEndRef.current) {
+            messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
         }
-    }, [conversation]);
+    }, [messages]);
 
     return (
         <Box
