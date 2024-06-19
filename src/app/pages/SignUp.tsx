@@ -1,7 +1,7 @@
 import { useCreateUserMutation } from "../../features/api/userSlice";
-import UserContext from "../contexts/UserContext";
+import { useAuth } from "../contexts/auth.context";
 
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import { Box, Button, Stack, TextField, Typography, IconButton } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
@@ -10,7 +10,7 @@ import { useNavigate, Navigate } from "react-router-dom";
 
 const SignUp: React.FC = () => {
     const navigate = useNavigate();
-    const { user } = useContext(UserContext);
+    const { user } = useAuth();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");

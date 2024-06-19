@@ -1,9 +1,10 @@
 import Logo from "../../assets/Logo.png";
-import UserContext from "../contexts/UserContext";
 import UserAvatar from "../components/generic/UserAvatar";
 import { User, newUser } from "../types/User";
 import { signoutUser } from "../../features/api/userSlice";
-import React, { useState, useContext } from "react";
+import { useAuth } from "../contexts/auth.context";
+
+import React, { useState } from "react";
 import { Stack, Box, Button, TextField, Typography } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import ForumIcon from "@mui/icons-material/Forum";
@@ -13,7 +14,7 @@ import { useNavigate } from "react-router-dom";
 
 const Home: React.FC = () => {
     const navigate = useNavigate();
-    const { user, setUser } = useContext(UserContext);
+    const { user, setUser } = useAuth();
     const [enteredText, setEnteredText] = useState("");
 
     const handleEnterClick = () => {

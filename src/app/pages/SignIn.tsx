@@ -1,6 +1,6 @@
-import UserContext from "../contexts/UserContext";
+import { useAuth } from "../contexts/auth.context";
 import { signinUser } from "../../features/api/userSlice";
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import { Link, Box, Button, Stack, TextField, Typography, Checkbox, FormControlLabel } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
@@ -8,7 +8,7 @@ import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
 import { useNavigate, Navigate } from "react-router-dom";
 
 const SignIn: React.FC = () => {
-    const { user, setUser } = useContext(UserContext);
+    const { user, setUser } = useAuth();
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");

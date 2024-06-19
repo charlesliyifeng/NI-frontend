@@ -1,6 +1,6 @@
-import UserContext from "../../contexts/UserContext";
+import { useAuth } from "../../contexts/auth.context";
 
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Button from "@mui/material/Button";
@@ -13,7 +13,7 @@ interface YourAnswerProps {
 
 const YourAnswer: React.FC<YourAnswerProps> = ({ onAnswerSubmit }) => {
     const navigate = useNavigate();
-    const { user } = useContext(UserContext);
+    const { user } = useAuth();
     const signedIn = user.id !== -1;
     const [error, setError] = useState<boolean>(false);
     const [hideControls, setHideControls] = useState<boolean>(true);
@@ -34,6 +34,7 @@ const YourAnswer: React.FC<YourAnswerProps> = ({ onAnswerSubmit }) => {
 
     function handleFormReset() {
         setHideControls(true);
+        setError(false);
     }
 
     function handleFormClick(event: React.MouseEvent<HTMLDivElement, MouseEvent>) {

@@ -1,6 +1,6 @@
-import UserContext from "../contexts/UserContext";
+import { useAuth } from "../contexts/auth.context";
 //import { updateUser } from "../lib/api/user";
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import {
     Box,
     Typography,
@@ -21,7 +21,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import { useNavigate } from "react-router-dom";
 
 const Profile: React.FC = () => {
-    const { user, setUser } = useContext(UserContext);
+    const { user, setUser } = useAuth();
     const [editField, setEditField] = useState("");
     const [editValue, setEditValue] = useState("");
     const [open, setOpen] = useState(false);

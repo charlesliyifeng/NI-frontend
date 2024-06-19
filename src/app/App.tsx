@@ -1,5 +1,4 @@
-import UserContext from "./contexts/UserContext";
-import { User, newUser } from "./types/User";
+import { AuthProvider } from "./contexts/auth.context";
 import Home from "./pages/Home";
 import Forum from "./pages/Forum";
 import Solution from "./pages/Solution";
@@ -10,12 +9,12 @@ import Thread from "./pages/Thread";
 import AskQuestion from "./pages/AskQuestion";
 import ForgetPassword from "./pages/ForgetPassword";
 import ForumPageLayout from "./templates/ForumPageLayout";
-import { getCurrentUser } from "../features/api/userSlice";
+import ProtectedRoutes from "./templates/ProtectedRoutes";
 
 import { blue, orange } from "@mui/material/colors";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { createBrowserRouter, RouterProvider, Route, createRoutesFromElements } from "react-router-dom";
-import React, { useState, useEffect } from "react";
+import React from "react";
 
 const theme = createTheme({
     palette: {
@@ -25,22 +24,6 @@ const theme = createTheme({
 });
 
 const App: React.FC = () => {
-    const [user, setUser] = useState<User>(newUser());
-
-    useEffect(() => {
-        const fetchUser = async () => {
-            try {
-                const user = await getCurrentUser();
-                setUser(user);
-                console.info("User signed in");
-            } catch (err) {
-                console.info("No user signed in");
-            }
-        };
-
-        fetchUser();
-    }, []);
-
     const router = createBrowserRouter(
         createRoutesFromElements(
             <Route path="/">
@@ -54,7 +37,9 @@ const App: React.FC = () => {
                 </Route>
                 <Route path="solution" element={<Solution />} />
                 <Route path="question" element={<ForumPageLayout />}>
-                    <Route path="new" element={<AskQuestion />} />
+                    <Route element={<ProtectedRoutes />}>
+                        <Route path="new" element={<AskQuestion />} />
+                    </Route>
                     <Route path=":id">
                         <Route index element={<Thread />} />
                     </Route>
@@ -66,9 +51,9 @@ const App: React.FC = () => {
     return (
         <div className="App">
             <ThemeProvider theme={theme}>
-                <UserContext.Provider value={{ user, setUser }}>
+                <AuthProvider>
                     <RouterProvider router={router} />
-                </UserContext.Provider>
+                </AuthProvider>
             </ThemeProvider>
         </div>
     );

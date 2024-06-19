@@ -3,11 +3,11 @@ import QuestionDetails from "../components/thread/QuestionDetails";
 import YourAnswer from "../components/thread/YourAnswer";
 import AnswersList from "../components/thread/AnswersList";
 import { getIdParam } from "../../common/utils/helper";
-import UserContext from "../contexts/UserContext";
+import { useAuth } from "../contexts/auth.context";
 import { useGetQuestionQuery } from "../../features/api/questionSlice";
 import { useGetAnswersQuery, useCreateAnswerMutation } from "../../features/api/answerSlice";
 
-import React, { useContext } from "react";
+import React from "react";
 import { Box, Container, Grid, Toolbar } from "@mui/material";
 
 const Thread: React.FC = () => {
@@ -21,7 +21,7 @@ const Thread: React.FC = () => {
     const id = getIdParam();
 
     // get current user from context
-    const { user } = useContext(UserContext);
+    const { user } = useAuth();
     const { data: question, isLoading: loadingQuestion, isSuccess: successQuestion } = useGetQuestionQuery(id);
     const { data: answers, isLoading: loadingAnswers, isSuccess: successAnswers } = useGetAnswersQuery(id);
     const [createAnswer, { isLoading: loadingCreateAnswer }] = useCreateAnswerMutation();

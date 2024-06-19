@@ -61,6 +61,7 @@ const SideBar: React.FC<SideBarProps> = ({ toggleDrawer, open, drawerWidth }) =>
             </Toolbar>
             <Divider />
             <SideBarItems />
+            <Divider />
         </Drawer>
     );
 };
