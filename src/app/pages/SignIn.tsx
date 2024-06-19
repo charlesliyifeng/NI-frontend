@@ -5,10 +5,10 @@ import { Link, Box, Button, Stack, TextField, Typography, Checkbox, FormControlL
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 const SignIn: React.FC = () => {
-    const { setUser } = useContext(UserContext);
+    const { user, setUser } = useContext(UserContext);
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -19,12 +19,16 @@ const SignIn: React.FC = () => {
         try {
             const user = await signinUser({ email, password }, rememberMe);
             setUser(user);
-            navigate("/");
+            navigate(-1);
         } catch (err) {
             console.log(err);
             setError("Failed to sign in, please try again.");
         }
     };
+
+    if (user.id !== -1) {
+        return <Navigate to="/" />;
+    }
 
     return (
         <Box
@@ -87,7 +91,7 @@ const SignIn: React.FC = () => {
                             color="primary"
                         />
                     }
-                    label="remember Me"
+                    label="Remember me"
                 />
             </Stack>
             <Button

@@ -3,7 +3,7 @@ import QuestionForm from "../components/thread/QuestionForm";
 import UserContext from "../contexts/UserContext";
 import { useCreateQuestionMutation } from "../../features/api/questionSlice";
 
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState, useContext } from "react";
 import { Box, Container, Toolbar, Card, CardContent, Typography } from "@mui/material";
 import { useNavigate, Navigate, useLocation } from "react-router-dom";
 
@@ -11,16 +11,9 @@ const AskQuestion: React.FC = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const { user } = useContext(UserContext);
-    const [question, setQuestion] = useState<Question>(newQuestion(user));
     const [createQuestion, { isLoading: loadingCreateQuestion }] = useCreateQuestionMutation();
-    const { enteredText } = location.state as { enteredText: string };
-
-    useEffect(() => {
-        setQuestion((prevQuestion) => ({
-            ...prevQuestion,
-            body: enteredText,
-        }));
-    }, [enteredText]);
+    const enteredText: string = location.state ? location.state.enteredText : "";
+    const [question, setQuestion] = useState<Question>(newQuestion(user, "", enteredText));
 
     async function handleQuestionSubmit() {
         // Submit question through api
