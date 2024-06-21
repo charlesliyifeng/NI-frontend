@@ -1,10 +1,23 @@
 import { useAuth } from "../contexts/auth.context";
 import { signinUser } from "../../features/api/userSlice";
 import React, { useState } from "react";
-import { Link, Box, Button, Stack, TextField, Typography, Checkbox, FormControlLabel } from "@mui/material";
+import {
+    Link,
+    Box,
+    Button,
+    Stack,
+    TextField,
+    Typography,
+    Checkbox,
+    FormControlLabel,
+    IconButton,
+    InputAdornment,
+} from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { useNavigate, Navigate } from "react-router-dom";
 
 const SignIn: React.FC = () => {
@@ -14,6 +27,11 @@ const SignIn: React.FC = () => {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [rememberMe, setRememberMe] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword);
+    };
 
     const handleSignIn = async () => {
         try {
@@ -77,11 +95,20 @@ const SignIn: React.FC = () => {
                     required
                     label="Password"
                     variant="outlined"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     fullWidth
                     margin="normal"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    InputProps={{
+                        endAdornment: (
+                            <InputAdornment position="end">
+                                <IconButton onClick={togglePasswordVisibility}>
+                                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                                </IconButton>
+                            </InputAdornment>
+                        ),
+                    }}
                 />
                 <FormControlLabel
                     control={
