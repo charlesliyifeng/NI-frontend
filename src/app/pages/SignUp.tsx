@@ -1,10 +1,11 @@
 import { useCreateUserMutation } from "../../features/api/userSlice";
-
 import React, { useState } from "react";
-import { Box, Button, Stack, TextField, Typography, IconButton } from "@mui/material";
+import { Box, Button, Stack, TextField, Typography, IconButton, InputAdornment } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { useNavigate } from "react-router-dom";
 
 const SignUp: React.FC = () => {
@@ -15,22 +16,82 @@ const SignUp: React.FC = () => {
     const [username, setUsername] = useState("");
     const [error, setError] = useState("");
     const [createUser, { isLoading: loadingCreateUser }] = useCreateUserMutation();
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword);
+    };
+
+    const toggleConfirmPasswordVisibility = () => {
+        setShowConfirmPassword(!showConfirmPassword);
+    };
 
     const validatePassword = (password: string) => {
-        const lengthValid = password.length >= 8;
+        const longEnough = password.length >= 8;
         const hasLetters = /[a-zA-Z]/.test(password);
         const hasNumbers = /[0-9]/.test(password);
-        return lengthValid && hasLetters && hasNumbers;
+        const notTooLong = password.length <= 24;
+        return longEnough && notTooLong && hasLetters && hasNumbers && !isCommonPassword(password);
+    };
+
+    const validateEmail = (email: string) => {
+        if (/^[a-zA-Z0-9]+@(?:[a-zA-Z0-9]+\.)+[A-Za-z]+$/.test(email)) {
+            return true;
+        }
+        return false;
+    };
+
+    const commonPasswords = [
+        "12345678",
+        "password",
+        "qwerty",
+        "123456789",
+        "1234567890",
+        "87654321",
+        "11111111",
+        "987654321",
+        "abcdefg",
+        "asdfghjkl",
+        "66666666",
+        "qwertyuiop",
+        "admin123",
+        "admin321",
+        "password1",
+    ];
+
+    const isCommonPassword = (password: string) => {
+        return commonPasswords.includes(password);
     };
 
     const handleSignUp = async () => {
+        const e = "Password requirement not met: ";
         if (!validatePassword(password)) {
-            setError("Password must be at least 8 characters long and include both letters and numbers.");
+            if (!/[a-zA-Z]/.test(password)) {
+                setError(e + "include at least 1 letter in the password");
+            }
+            if (!/[0-9]/.test(password)) {
+                setError(e + "include at least 1 number in the password");
+            }
+            if (password.length < 8) {
+                setError(e + "at least 8 characters required");
+            }
+            if (password.length > 24) {
+                setError(e + "do not exceed 24 characters");
+            }
+            if (isCommonPassword(password)) {
+                setError("Password is too common. Please choose a more secure password.");
+            }
             return;
         }
 
         if (password !== confirmPassword) {
             setError("Passwords do not match.");
+            return;
+        }
+
+        if (!validateEmail(email)) {
+            setError("Please enter a valid email");
             return;
         }
 
@@ -101,24 +162,42 @@ const SignUp: React.FC = () => {
                     required
                     label="Password"
                     variant="outlined"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     fullWidth
                     margin="normal"
                     value={password}
                     onChange={(e) => {
                         setPassword(e.target.value);
                     }}
+                    InputProps={{
+                        endAdornment: (
+                            <InputAdornment position="end">
+                                <IconButton onClick={togglePasswordVisibility}>
+                                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                                </IconButton>
+                            </InputAdornment>
+                        ),
+                    }}
                 />
                 <TextField
                     required
                     label="Confirm Password"
                     variant="outlined"
-                    type="password"
+                    type={showConfirmPassword ? "text" : "password"}
                     fullWidth
                     margin="normal"
                     value={confirmPassword}
                     onChange={(e) => {
                         setConfirmPassword(e.target.value);
+                    }}
+                    InputProps={{
+                        endAdornment: (
+                            <InputAdornment position="end">
+                                <IconButton onClick={toggleConfirmPasswordVisibility}>
+                                    {showConfirmPassword ? <VisibilityOff /> : <Visibility />}
+                                </IconButton>
+                            </InputAdornment>
+                        ),
                     }}
                 />
             </Stack>
