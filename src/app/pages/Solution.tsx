@@ -42,6 +42,13 @@ const Solution: React.FC = () => {
         setCurrentQuestion("");
     }
 
+    function handleAskInForum() {
+        // navigate to the AskQuestion page with the first question
+        if (messages.length > 0) {
+            navigate("/question/new", { state: { enteredText: messages[0].message } });
+        }
+    }
+
     // function to render each message
     function renderMessage(message: Message, index: number) {
         if (message.user === "You") {
@@ -79,16 +86,6 @@ const Solution: React.FC = () => {
             );
         }
     }
-
-    const handleAskInForum = () => {
-        navigate("/question/new", { state: { enteredText: enteredText } });
-    };
-
-    useEffect(() => {
-        if (messagesEndRef.current) {
-            messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
-        }
-    }, [messages]);
 
     return (
         <Box
@@ -140,6 +137,7 @@ const Solution: React.FC = () => {
                     variant="contained"
                     color="secondary"
                     onClick={handleAskInForum}
+                    disabled={messages.length === 0}
                     sx={{ marginTop: 2, alignSelf: "center" }}
                 >
                     Ask in Forum

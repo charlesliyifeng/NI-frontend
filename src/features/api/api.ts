@@ -1,7 +1,7 @@
 import { TokenManager } from "../../common/utils/TokenManager";
 import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:8000/";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:8000";
 
 const api = axios.create({
     baseURL: BACKEND_URL,

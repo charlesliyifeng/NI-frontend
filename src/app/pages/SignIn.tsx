@@ -1,6 +1,6 @@
-import UserContext from "../contexts/UserContext";
+import { useAuth } from "../contexts/auth.context";
 import { signinUser } from "../../features/api/userSlice";
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import {
     Link,
     Box,
@@ -18,10 +18,10 @@ import HomeIcon from "@mui/icons-material/Home";
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 const SignIn: React.FC = () => {
-    const { setUser } = useContext(UserContext);
+    const { user, setUser } = useAuth();
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -37,12 +37,16 @@ const SignIn: React.FC = () => {
         try {
             const user = await signinUser({ email, password }, rememberMe);
             setUser(user);
-            navigate("/");
+            navigate(-1);
         } catch (err) {
             console.log(err);
             setError("Failed to sign in, please try again.");
         }
     };
+
+    if (user.id !== -1) {
+        return <Navigate to="/" />;
+    }
 
     return (
         <Box
@@ -114,7 +118,7 @@ const SignIn: React.FC = () => {
                             color="primary"
                         />
                     }
-                    label="remember Me"
+                    label="Remember me"
                 />
             </Stack>
             <Button

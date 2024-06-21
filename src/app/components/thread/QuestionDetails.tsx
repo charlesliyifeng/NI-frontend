@@ -6,7 +6,7 @@ import TagDisplay from "../generic/TagDisplay";
 import VoteDisplay from "../generic/VoteDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
-import UserContext from "../../contexts/UserContext";
+import { useAuth } from "../../contexts/auth.context";
 import { Dictionary } from "../../../common/utils/types";
 import {
     useDeleteQuestionMutation,
@@ -22,7 +22,7 @@ import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import Divider from "@mui/material/Divider";
 import ChatIcon from "@mui/icons-material/Chat";
-import React, { useContext } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 
 interface QuestionDetailsProps {
@@ -31,7 +31,7 @@ interface QuestionDetailsProps {
 
 const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
     const navigate = useNavigate();
-    const { user } = useContext(UserContext);
+    const { user } = useAuth();
     const [editMode, setEditMode] = React.useState<boolean>(false);
     const [localQuestion, setLocalQuestion] = React.useState<Question>(question);
     const author = question.author;

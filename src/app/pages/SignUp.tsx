@@ -1,4 +1,5 @@
 import { useCreateUserMutation } from "../../features/api/userSlice";
+import { useAuth } from "../contexts/auth.context";
 import React, { useState } from "react";
 import { Box, Button, Stack, TextField, Typography, IconButton, InputAdornment } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
@@ -6,10 +7,11 @@ import HomeIcon from "@mui/icons-material/Home";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 const SignUp: React.FC = () => {
     const navigate = useNavigate();
+    const { user } = useAuth();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -104,6 +106,10 @@ const SignUp: React.FC = () => {
             }
         }
     };
+
+    if (user.id !== -1) {
+        return <Navigate to="/" />;
+    }
 
     return (
         <Box

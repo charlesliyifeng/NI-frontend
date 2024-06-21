@@ -1,26 +1,19 @@
 import { Question, newQuestion } from "../types/Question";
 import QuestionForm from "../components/thread/QuestionForm";
-import UserContext from "../contexts/UserContext";
+import { useAuth } from "../contexts/auth.context";
 import { useCreateQuestionMutation } from "../../features/api/questionSlice";
 
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState } from "react";
 import { Box, Container, Toolbar, Card, CardContent, Typography } from "@mui/material";
-import { useNavigate, Navigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const AskQuestion: React.FC = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const { user } = useContext(UserContext);
-    const [question, setQuestion] = useState<Question>(newQuestion(user));
+    const { user } = useAuth();
     const [createQuestion, { isLoading: loadingCreateQuestion }] = useCreateQuestionMutation();
-    const { enteredText } = location.state as { enteredText: string };
-
-    useEffect(() => {
-        setQuestion((prevQuestion) => ({
-            ...prevQuestion,
-            body: enteredText,
-        }));
-    }, [enteredText]);
+    const enteredText: string = location.state ? location.state.enteredText : "";
+    const [question, setQuestion] = useState<Question>(newQuestion(user, "", enteredText));
 
     async function handleQuestionSubmit() {
         // Submit question through api
@@ -36,10 +29,6 @@ const AskQuestion: React.FC = () => {
 
     function handleQuestionCancel() {
         navigate("/forum");
-    }
-
-    if (user.id === -1) {
-        return <Navigate to="/signin" />;
     }
 
     return (

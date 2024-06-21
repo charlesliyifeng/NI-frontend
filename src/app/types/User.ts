@@ -9,7 +9,7 @@ export type User = {
     education: string;
 };
 
-export function newUser(userID = -1, name = "Patrick", email = "patrick_lim@ggmail.com"): User {
+export function newUser(userID = -1, name = "", email = ""): User {
     const newUser: User = {
         id: userID,
         username: name,

@@ -1,9 +1,9 @@
 import UserAvatar from "../generic/UserAvatar";
-import UserContext from "../../contexts/UserContext";
+import { useAuth } from "../../contexts/auth.context";
 import { User, newUser } from "../../types/User";
 import { signoutUser } from "../../../features/api/userSlice";
 
-import React, { useContext } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import { styled } from "@mui/material/styles";
 import Button from "@mui/material/Button";
@@ -82,7 +82,7 @@ const SignupButton: React.FC = () => {
 };
 
 const TopBarOptions: React.FC = () => {
-    const { user, setUser } = useContext(UserContext);
+    const { user, setUser } = useAuth();
 
     if (user.id === -1) {
         // display signin and signup if not signed in

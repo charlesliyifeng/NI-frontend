@@ -7,7 +7,7 @@ import IconText from "../generic/IconText";
 import VoteDisplay from "../generic/VoteDisplay";
 import BasicMenu from "../generic/BasicMenu";
 import { Dictionary } from "../../../common/utils/types";
-import UserContext from "../../contexts/UserContext";
+import { useAuth } from "../../contexts/auth.context";
 import {
     useDeleteAnswerMutation,
     useUpdateAnswerMutation,
@@ -22,7 +22,7 @@ import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import DoneIcon from "@mui/icons-material/Done";
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 interface AnswerItemProps {
@@ -32,9 +32,9 @@ interface AnswerItemProps {
 
 const AnswerItem: React.FC<AnswerItemProps> = ({ answer, question }) => {
     const navigate = useNavigate();
-    const { user } = useContext(UserContext);
+    const { user } = useAuth();
     const [editMode, setEditMode] = useState<boolean>(false);
-    const [localAnswer, setlocalAnswer] = useState<Answer>(answer);
+    const [localAnswer, setLocalAnswer] = useState<Answer>(answer);
     const author = answer.author;
 
     const [deleteAnswer, { isLoading: loadingDeleteAnswer }] = useDeleteAnswerMutation();
@@ -54,11 +54,12 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer, question }) => {
     }
 
     function handleEdit() {
+        setLocalAnswer(answer);
         setEditMode(true);
     }
 
     function handleEditCancel() {
-        setlocalAnswer(answer);
+        setLocalAnswer(answer);
         setEditMode(false);
     }
 
@@ -134,7 +135,7 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer, question }) => {
                 {editMode ? (
                     <AnswerForm
                         answer={localAnswer}
-                        onAnswerChange={setlocalAnswer}
+                        onAnswerChange={setLocalAnswer}
                         onSubmit={handleEditSubmit}
                         onCancel={handleEditCancel}
                     />
