@@ -13,6 +13,7 @@ const AskQuestion: React.FC = () => {
     const { user } = useAuth();
     const [createQuestion, { isLoading: loadingCreateQuestion }] = useCreateQuestionMutation();
     const enteredText: string = location.state ? location.state.enteredText : "";
+    window.history.replaceState({}, ""); // reset state
     const [question, setQuestion] = useState<Question>(newQuestion(user, "", enteredText));
 
     async function handleQuestionSubmit() {

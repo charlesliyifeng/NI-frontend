@@ -12,6 +12,7 @@ const Solution: React.FC = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const enteredText: string = location.state ? location.state.enteredText : "";
+    window.history.replaceState({}, ""); // reset state
     const [currentQuestion, setCurrentQuestion] = useState(enteredText);
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -58,7 +59,7 @@ const Solution: React.FC = () => {
                         variant="h6"
                         sx={{ fontFamily: "Roboto, sans-serif", color: "#00796b", fontWeight: "bold" }}
                     >
-                        {index == 0 ? "You asked:" : "Add-on question " + index}
+                        {index == 0 ? "You asked:" : "Add-on question " + index / 2}
                     </Typography>
                     <Typography
                         variant="body1"
