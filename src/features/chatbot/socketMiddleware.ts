@@ -53,14 +53,18 @@ export const makeSocketMiddleware = (socket: Socket) => {
                 break;
 
             case "chatbotSocket/disconnect":
-                socket.reset();
-                dispatch(setMessages([]));
+                socket.disconnect();
                 break;
 
             case "chatbotSocket/send":
-                socket.send(payload);
+                socket.send({ ...payload, type: "message" });
                 dispatch(addMessage(payload));
                 dispatch(setIsLoading(true));
+                break;
+
+            case "chatbotSocket/reset":
+                socket.send({ type: "reset" });
+                dispatch(setMessages([]));
                 break;
 
             default:
@@ -83,4 +87,8 @@ export function disconnectSocket() {
 
 export function sendMessage(message: string, user: string) {
     return { type: "chatbotSocket/send", payload: { id: nanoid(), message: message, user: user } };
+}
+
+export function clearMessageHistory() {
+    return { type: "chatbotSocket/reset" };
 }
