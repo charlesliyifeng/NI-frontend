@@ -77,7 +77,7 @@ const SignUp: React.FC = () => {
                 if (error.status === 400) {
                     setError(error.data.password.join("\n"));
                 } else {
-                    setError("failed to create user");
+                    setError("Failed to create user.");
                 }
             }
         }
