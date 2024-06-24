@@ -29,14 +29,6 @@ const SignUp: React.FC = () => {
         setShowConfirmPassword(!showConfirmPassword);
     };
 
-    const validatePassword = (password: string) => {
-        const longEnough = password.length >= 8;
-        const hasLetters = /[a-zA-Z]/.test(password);
-        const hasNumbers = /[0-9]/.test(password);
-        const notTooLong = password.length <= 24;
-        return longEnough && notTooLong && hasLetters && hasNumbers && !isCommonPassword(password);
-    };
-
     const validateEmail = (email: string) => {
         if (/^[a-zA-Z0-9]+@(?:[a-zA-Z0-9]+\.)+[A-Za-z]+$/.test(email)) {
             return true;
@@ -44,56 +36,35 @@ const SignUp: React.FC = () => {
         return false;
     };
 
-    const commonPasswords = [
-        "12345678",
-        "password",
-        "qwerty",
-        "123456789",
-        "1234567890",
-        "87654321",
-        "11111111",
-        "987654321",
-        "abcdefg",
-        "asdfghjkl",
-        "66666666",
-        "qwertyuiop",
-        "admin123",
-        "admin321",
-        "password1",
-    ];
+    const validatePassword = (password: string) => {
+        const e = "Password requirement not met: ";
 
-    const isCommonPassword = (password: string) => {
-        return commonPasswords.includes(password);
+        if (password.length < 8) {
+            setError(e + "at least 8 characters required");
+            return false;
+        }
+        if (password.length > 24) {
+            setError(e + "do not exceed 24 characters");
+            return false;
+        }
+        if (!/[a-zA-Z]/.test(password)) {
+            setError(e + "include at least 1 letter in the password");
+            return false;
+        }
+        if (password !== confirmPassword) {
+            setError("Passwords do not match.");
+            return false;
+        }
+        return true;
     };
 
     const handleSignUp = async () => {
-        const e = "Password requirement not met: ";
-        if (!validatePassword(password)) {
-            if (!/[a-zA-Z]/.test(password)) {
-                setError(e + "include at least 1 letter in the password");
-            }
-            if (!/[0-9]/.test(password)) {
-                setError(e + "include at least 1 number in the password");
-            }
-            if (password.length < 8) {
-                setError(e + "at least 8 characters required");
-            }
-            if (password.length > 24) {
-                setError(e + "do not exceed 24 characters");
-            }
-            if (isCommonPassword(password)) {
-                setError("Password is too common. Please choose a more secure password.");
-            }
-            return;
-        }
-
-        if (password !== confirmPassword) {
-            setError("Passwords do not match.");
-            return;
-        }
-
         if (!validateEmail(email)) {
             setError("Please enter a valid email");
+            return;
+        }
+
+        if (!validatePassword(password)) {
             return;
         }
 
@@ -101,8 +72,13 @@ const SignUp: React.FC = () => {
             try {
                 await createUser({ email, password, username }).unwrap();
                 navigate("/SignIn");
-            } catch (error) {
-                setError("Failed to create user.");
+            } catch (error: any) {      // eslint-disable-line
+                console.log(error);
+                if (error.status === 400) {
+                    setError(error.data.password.join("\n"));
+                } else {
+                    setError("failed to create user");
+                }
             }
         }
     };
@@ -137,7 +113,7 @@ const SignUp: React.FC = () => {
                 <b>Sign Up</b>
             </Typography>
             {error && (
-                <Typography color="error" marginBottom={3}>
+                <Typography color="error" marginBottom={3} whiteSpace="pre-line">
                     {error}
                 </Typography>
             )}

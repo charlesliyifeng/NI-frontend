@@ -38,8 +38,8 @@ const SignIn: React.FC = () => {
             const user = await signinUser({ email, password }, rememberMe);
             setUser(user);
             navigate(-1);
-        } catch (err) {
-            console.log(err);
+        } catch (error) {
+            console.log(error);
             setError("Failed to sign in, please try again.");
         }
     };
