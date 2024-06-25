@@ -1,8 +1,13 @@
 import { useAppDispatch, useAppSelector } from "../hooks";
-import { connectSocket, disconnectSocket, sendMessage } from "../../features/chatbot/socketMiddleware";
+import {
+    connectSocket,
+    disconnectSocket,
+    sendMessage,
+    clearMessageHistory,
+} from "../../features/chatbot/socketMiddleware";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Box, Typography, Paper, Divider, TextField, IconButton, Button } from "@mui/material";
+import { Box, Typography, Paper, Divider, TextField, IconButton, Button, Stack } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 import SendIcon from "@mui/icons-material/Send";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -48,6 +53,11 @@ const Solution: React.FC = () => {
         if (messages.length > 0) {
             navigate("/question/new", { state: { enteredText: messages[0].message } });
         }
+    }
+
+    function handleResetChat() {
+        // reset the chat history
+        dispatch(clearMessageHistory());
     }
 
     // function to render each message
@@ -134,15 +144,26 @@ const Solution: React.FC = () => {
                 <Divider sx={{ marginBottom: 2 }} />
                 {messages.map((msg, index) => renderMessage(msg, index))}
                 <div ref={messagesEndRef} /> {/* Invisible element to help scroll into view */}
-                <Button
-                    variant="contained"
-                    color="secondary"
-                    onClick={handleAskInForum}
-                    disabled={messages.length === 0}
-                    sx={{ marginTop: 2, alignSelf: "center" }}
-                >
-                    Ask in Forum
-                </Button>
+                <Stack direction="row" spacing={2} paddingTop={2}>
+                    <Button
+                        variant="contained"
+                        color="secondary"
+                        onClick={handleAskInForum}
+                        disabled={messages.length === 0}
+                        sx={{ marginTop: 2, alignSelf: "center" }}
+                    >
+                        Ask in Forum
+                    </Button>
+                    <Button
+                        variant="contained"
+                        color="warning"
+                        onClick={handleResetChat}
+                        disabled={messages.length === 0}
+                        sx={{ marginTop: 2, alignSelf: "center" }}
+                    >
+                        Reset Chat
+                    </Button>
+                </Stack>
             </Paper>
             <Paper
                 elevation={10}
