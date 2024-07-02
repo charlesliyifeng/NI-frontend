@@ -1,6 +1,7 @@
 import { AuthProvider } from "./contexts/auth.context";
 import Home from "./pages/Home";
 import Forum from "./pages/Forum";
+import Search from "./pages/Search";
 import Solution from "./pages/Solution";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
@@ -34,6 +35,7 @@ const App: React.FC = () => {
                 <Route path="/forget-password" element={<ForgetPassword />} />
                 <Route path="forum" element={<ForumPageLayout />}>
                     <Route index element={<Forum />} />
+                    <Route path="search" element={<Search />} />
                 </Route>
                 <Route path="solution" element={<Solution />} />
                 <Route path="question" element={<ForumPageLayout />}>

@@ -44,16 +44,15 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     },
 }));
 
-// Props for Search Bar
-type Props = {
-    defaultValue: string;
+type SearchBarProps = {
+    value: string;
+    onValueChange: (value: string) => void;
     onSearch: (value: string) => void;
 };
 
-const SearchBar: React.FC<Props> = ({ defaultValue, onSearch }) => {
+const SearchBar: React.FC<SearchBarProps> = ({ value, onValueChange, onSearch }) => {
     function handleKeyPress(event: React.KeyboardEvent<HTMLInputElement>) {
         if (event.key === "Enter") {
-            const value: string = event.currentTarget.value;
             if (value) {
                 onSearch(value);
             }
@@ -68,7 +67,8 @@ const SearchBar: React.FC<Props> = ({ defaultValue, onSearch }) => {
             <StyledInputBase
                 id="search"
                 placeholder={"Search… "}
-                defaultValue={defaultValue}
+                value={value}
+                onChange={(e) => onValueChange(e.target.value)}
                 inputProps={{ "aria-label": "search" }}
                 onKeyDown={handleKeyPress}
                 autoComplete="off"

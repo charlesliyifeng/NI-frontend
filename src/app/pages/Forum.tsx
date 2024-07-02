@@ -18,9 +18,10 @@ const Forum: React.FC = () => {
     */
 
     const { queryParams, setQueryParams } = useQueryParams();
-    const { data: questions, isLoading, isSuccess } = useGetQuestionsQuery();
+    const { data: questions, isLoading, isSuccess, isFetching } = useGetQuestionsQuery(queryParams);
 
-    if (isLoading) {
+    if (isLoading || isFetching) {
+        // TODO: Add loading spinner
         return <div>Loading...</div>;
     } else if (!isSuccess) {
         return <div>Error</div>;

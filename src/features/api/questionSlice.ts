@@ -7,10 +7,19 @@ import { Question } from "../../app/types/Question";
 
 const questionSerializer = new QuestionSerializer();
 
+interface QuestionsQueryParams {
+    q?: string;
+}
+
 const questionApi = apiSlice.injectEndpoints({
     endpoints: (build) => ({
-        getQuestions: build.query<Question[], void>({
-            query: () => ({ url: `/NI-api/questions` }),
+        getQuestions: build.query<Question[], QuestionsQueryParams>({
+            query: (arg) => {
+                const params = {
+                    search: arg.q,
+                };
+                return { url: `/NI-api/questions`, params: params };
+            },
             transformResponse: (response: any[]) => questionSerializer.deserializeList(response),
             providesTags: (result = [], error, arg) => [
                 "Question",

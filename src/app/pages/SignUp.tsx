@@ -1,3 +1,5 @@
+/* eslint @typescript-eslint/no-explicit-any: 0 */
+
 import { useCreateUserMutation } from "../../features/api/userSlice";
 import { useAuth } from "../contexts/auth.context";
 import React, { useState } from "react";
@@ -72,7 +74,7 @@ const SignUp: React.FC = () => {
             try {
                 await createUser({ email, password, username }).unwrap();
                 navigate("/SignIn");
-            } catch (error: any) {      // eslint-disable-line
+            } catch (error: any) {
                 console.log(error);
                 if (error.status === 400) {
                     setError(error.data.password.join("\n"));

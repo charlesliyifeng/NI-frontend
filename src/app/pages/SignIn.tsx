@@ -1,3 +1,5 @@
+/* eslint @typescript-eslint/no-explicit-any: 0 */
+
 import { useAuth } from "../contexts/auth.context";
 import { signinUser } from "../../features/api/userSlice";
 import React, { useState } from "react";
@@ -38,7 +40,7 @@ const SignIn: React.FC = () => {
             const user = await signinUser({ email, password }, rememberMe);
             setUser(user);
             navigate(-1);
-        } catch (error: any) {      // eslint-disable-line
+        } catch (error: any) {
             console.log(error);
             if (error.response.status === 401) {
                 setError("Invalid email or password.");
