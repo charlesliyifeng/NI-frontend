@@ -1,6 +1,7 @@
 import ForumOverview from "../components/forum/ForumOverview";
-import useQueryParams from "../../common/hooks/useQueryParams.hook";
 import QuestionsList from "../components/forum/QuestionsList";
+import LoadingSpinner from "../components/generic/LoadingSpinner";
+import useQueryParams from "../../common/hooks/useQueryParams.hook";
 import { useGetQuestionsQuery } from "../../features/api/questionSlice";
 
 import Box from "@mui/material/Box";
@@ -18,13 +19,10 @@ const Forum: React.FC = () => {
     */
 
     const { queryParams, setQueryParams } = useQueryParams();
-    const { data: questions, isLoading, isSuccess, isFetching } = useGetQuestionsQuery(queryParams);
+    const { data: questions, isSuccess, isFetching } = useGetQuestionsQuery(queryParams);
 
-    if (isLoading || isFetching) {
-        // TODO: Add loading spinner
-        return <div>Loading...</div>;
-    } else if (!isSuccess) {
-        return <div>Error</div>;
+    if (!isSuccess) {
+        return <div></div>;
     }
 
     return (
@@ -52,7 +50,7 @@ const Forum: React.FC = () => {
 
                     {/* Questions List */}
                     <Grid item xs={12}>
-                        <QuestionsList questions={questions} />
+                        {!isFetching ? <QuestionsList questions={questions} /> : <LoadingSpinner />}
                     </Grid>
 
                     {/* Pagination */}
