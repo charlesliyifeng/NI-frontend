@@ -9,6 +9,8 @@ const questionSerializer = new QuestionSerializer();
 
 interface QuestionsQueryParams {
     q?: string;
+    sort?: string;
+    filter?: string;
 }
 
 const questionApi = apiSlice.injectEndpoints({
@@ -17,6 +19,8 @@ const questionApi = apiSlice.injectEndpoints({
             query: (arg) => {
                 const params = {
                     search: arg.q,
+                    sort: arg.sort,
+                    filter: arg.filter,
                 };
                 return { url: `/NI-api/questions`, params: params };
             },
