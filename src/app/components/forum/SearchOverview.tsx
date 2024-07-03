@@ -39,14 +39,14 @@ const SearchOverview: React.FC<SearchOverviewProps> = ({ queryParams, setQueryPa
                         <BasicSelect
                             placeholder={"Sort by"}
                             choices={["Newest", "Votes", "Answers", "Views"]}
-                            defaultValue={queryParams.sortBy || "Newest"}
-                            onChange={(value: string) => setQueryParams({ ...queryParams, sortBy: value })}
+                            value={queryParams.sort || "Newest"}
+                            onChange={(value: string) => setQueryParams({ ...queryParams, sort: value })}
                         />
                         <BasicSelect
                             placeholder={"Filter by"}
                             choices={["None", "Accepted", "Not Accepted", "No Answer"]}
-                            defaultValue={queryParams.filterBy || "None"}
-                            onChange={(value: string) => setQueryParams({ ...queryParams, filterBy: value })}
+                            value={queryParams.filter || "None"}
+                            onChange={(value: string) => setQueryParams({ ...queryParams, filter: value })}
                         />
                     </Stack>
                 </Grid>

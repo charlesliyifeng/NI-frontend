@@ -4,6 +4,7 @@
 import QuestionSerializer from "./serializers/QuestionSerializer";
 import { apiSlice } from "./apiSlice";
 import { Question } from "../../app/types/Question";
+import type { ListResponse } from "../../common/utils/types";
 
 const questionSerializer = new QuestionSerializer();
 
@@ -11,24 +12,30 @@ interface QuestionsQueryParams {
     q?: string;
     sort?: string;
     filter?: string;
+    page?: number;
 }
 
 const questionApi = apiSlice.injectEndpoints({
     endpoints: (build) => ({
-        getQuestions: build.query<Question[], QuestionsQueryParams>({
+        getQuestions: build.query<ListResponse<Question>, QuestionsQueryParams>({
             query: (arg) => {
                 const params = {
                     search: arg.q,
                     sort: arg.sort,
                     filter: arg.filter,
+                    page: arg.page,
                 };
                 return { url: `/NI-api/questions`, params: params };
             },
-            transformResponse: (response: any[]) => questionSerializer.deserializeList(response),
-            providesTags: (result = [], error, arg) => [
-                "Question",
-                ...(result.map(({ id }) => ({ type: "Question", id })) as { type: "Question"; id: number }[]),
-            ],
+            transformResponse: (response: ListResponse<any>) => ({
+                ...response,
+                results: questionSerializer.deserializeList(response.results),
+            }),
+            providesTags: (result, error, arg) => {
+                type QuestionTag = { type: "Question"; id: number };
+                const tags: QuestionTag[] = result ? result.results.map(({ id }) => ({ type: "Question", id })) : [];
+                return ["Question", ...tags];
+            },
         }),
         getQuestion: build.query<Question, number>({
             query: (id) => ({ url: `/NI-api/question/${id}/` }),

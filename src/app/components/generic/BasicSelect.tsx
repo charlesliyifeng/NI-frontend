@@ -8,15 +8,12 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 type Props = {
     placeholder: string;
     choices: string[];
-    defaultValue: string;
+    value: string;
     onChange: (value: string) => void;
 };
 
-const BasicSelect: React.FC<Props> = ({ placeholder, choices, defaultValue, onChange }) => {
-    const [value, setValue] = React.useState(defaultValue);
-
+const BasicSelect: React.FC<Props> = ({ placeholder, choices, value, onChange }) => {
     const handleChange = (event: SelectChangeEvent) => {
-        setValue(event.target.value as string);
         onChange(event.target.value);
     };
 
