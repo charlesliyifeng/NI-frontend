@@ -29,7 +29,7 @@ const answerApi = apiSlice.injectEndpoints({
                 data: answerSerializer.serialize(answer),
             }),
             transformResponse: (response: any) => response.id,
-            invalidatesTags: ["Answer"],
+            invalidatesTags: (result, error, arg) => ["Answer", { type: "Question", id: arg.questionId }],
         }),
         updateAnswer: build.mutation<void, Answer>({
             query: (answer) => ({

@@ -9,36 +9,48 @@ import Button from "@mui/material/Button";
 interface QuestionFormProps {
     question: Question;
     onQuestionChange: (question: Question) => void;
-    onSubmit: () => void;
+    onSubmit: () => Promise<boolean>;
     onCancel: () => void;
 }
 
 const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange, onSubmit, onCancel }) => {
-    const [titleError, setTitleError] = React.useState<boolean>(false);
-    const [bodyError, setBodyError] = React.useState<boolean>(false);
+    const [titleError, setTitleError] = React.useState<string>("");
+    const [bodyError, setBodyError] = React.useState<string>("");
 
     function onTitleChange(title: string) {
         onQuestionChange({ ...question, title });
-        setTitleError(false);
+        setTitleError("");
     }
 
     function onBodyChange(body: string) {
         onQuestionChange({ ...question, body });
-        setBodyError(false);
+        setBodyError("");
     }
 
-    function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+    async function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
+
+        let error: boolean = false;
         if (!question.title) {
-            setTitleError(true);
+            error = true;
+            setTitleError("Title cannot be empty");
+        }
+        if (question.title.length > 180) {
+            error = true;
+            setTitleError("Title cannot be longer than 180 characters");
         }
         if (!question.body) {
-            setBodyError(true);
+            error = true;
+            setBodyError("Body cannot be empty");
         }
-        if (titleError || bodyError) {
+        if (error) {
+            console.log("error");
             return;
         }
-        onSubmit();
+        const success = await onSubmit();
+        if (!success) {
+            setTitleError("Unable to post question");
+        }
     }
 
     return (
@@ -54,8 +66,8 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
                 id="question-title"
                 name="question-title"
                 label="Question Title"
-                error={titleError}
-                helperText={titleError ? "Title cannot be empty" : ""}
+                error={!!titleError}
+                helperText={titleError}
                 value={question.title}
                 onChange={(event) => onTitleChange(event.target.value)}
                 fullWidth
@@ -70,8 +82,8 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
                 name="question-body"
                 label="Question Body"
                 multiline
-                error={bodyError}
-                helperText={bodyError ? "Body cannot be empty" : ""}
+                error={!!bodyError}
+                helperText={bodyError}
                 value={question.body}
                 onChange={(event) => onBodyChange(event.target.value)}
                 fullWidth

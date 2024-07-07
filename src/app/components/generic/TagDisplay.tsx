@@ -29,7 +29,7 @@ const TagDisplay: React.FC<TagDisplayProps> = ({ tags }) => {
             {tags.map((tag: Tag) => {
                 return (
                     <ListItem key={tag.id}>
-                        <Chip label={tag.text} clickable={false} color="primary" />
+                        <Chip label={tag.name} clickable={false} color="primary" />
                     </ListItem>
                 );
             })}
