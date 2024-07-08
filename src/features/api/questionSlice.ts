@@ -4,6 +4,7 @@
 import QuestionSerializer from "./serializers/QuestionSerializer";
 import { apiSlice } from "./apiSlice";
 import { Question } from "../../app/types/Question";
+import { extractTags } from "../../common/utils/helper";
 import type { ListResponse } from "../../common/utils/types";
 
 const questionSerializer = new QuestionSerializer();
@@ -19,11 +20,14 @@ const questionApi = apiSlice.injectEndpoints({
     endpoints: (build) => ({
         getQuestions: build.query<ListResponse<Question>, QuestionsQueryParams>({
             query: (arg) => {
+                // extract tags and query from search query
+                const [tags, query] = extractTags(arg.q || "");
                 const params = {
-                    search: arg.q,
+                    search: query.trim() || undefined,
                     sort: arg.sort,
                     filter: arg.filter,
                     page: arg.page,
+                    tags: tags.trim() || undefined,
                 };
                 return { url: `/NI-api/questions`, params: params };
             },
