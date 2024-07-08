@@ -1,10 +1,18 @@
 /* eslint @typescript-eslint/no-explicit-any: 0 */
 
 import Serializer from "./Serializer";
+import TagSerializer from "./TagSerializer";
 import { Question } from "../../../app/types/Question";
 import { newUser } from "../../../app/types/User";
 
 class QuestionSerializer extends Serializer<Question> {
+    private tagSerializer: TagSerializer;
+
+    constructor() {
+        super();
+        this.tagSerializer = new TagSerializer();
+    }
+
     public serialize(question: Question) {
         return {
             title: question.title,
@@ -25,7 +33,7 @@ class QuestionSerializer extends Serializer<Question> {
             answersCount: data.answers_count,
             accepted: data.accepted_answer,
             views: data.views,
-            tags: [],
+            tags: this.tagSerializer.deserializeList(data.tags),
             comments: [],
         };
     }
