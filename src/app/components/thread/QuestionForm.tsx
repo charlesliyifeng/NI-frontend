@@ -1,10 +1,7 @@
-import { Question } from "../../types/Question";
-
-import React from "react";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import TextField from "@mui/material/TextField";
-import Button from "@mui/material/Button";
+import { Question, Tag } from "../../types/Question";
+import TagInput from "../Tag/TagsInput";
+import React, { useState } from "react";
+import { Box, Stack, TextField, Button } from "@mui/material";
 
 interface QuestionFormProps {
     question: Question;
@@ -14,8 +11,8 @@ interface QuestionFormProps {
 }
 
 const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange, onSubmit, onCancel }) => {
-    const [titleError, setTitleError] = React.useState<boolean>(false);
-    const [bodyError, setBodyError] = React.useState<boolean>(false);
+    const [titleError, setTitleError] = useState<boolean>(false);
+    const [bodyError, setBodyError] = useState<boolean>(false);
 
     function onTitleChange(title: string) {
         onQuestionChange({ ...question, title });
@@ -25,6 +22,10 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
     function onBodyChange(body: string) {
         onQuestionChange({ ...question, body });
         setBodyError(false);
+    }
+
+    function onTagsChange(tags: Tag[]) {
+        onQuestionChange({ ...question, tags });
     }
 
     function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -64,7 +65,6 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
                     ".MuiInputBase-input": { fontSize: "large" },
                 }}
             />
-            {/* TODO: edit Tags */}
             <TextField
                 id="question-body"
                 name="question-body"
@@ -81,7 +81,8 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
                     ".MuiInputBase-input": { fontSize: "large" },
                 }}
             />
-            <Stack direction="row" spacing={2}>
+            <TagInput tags={question.tags} onTagsChange={onTagsChange} />
+            <Stack direction="row" spacing={2} mt={2}>
                 <Button type="reset">Cancel</Button>
                 <Button type="submit">Post</Button>
             </Stack>

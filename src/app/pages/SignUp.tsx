@@ -72,7 +72,8 @@ const SignUp: React.FC = () => {
             try {
                 await createUser({ email, password, username }).unwrap();
                 navigate("/SignIn");
-            } catch (error: any) {      // eslint-disable-line
+            } catch (error: any) {
+                // eslint-disable-line
                 console.log(error);
                 if (error.status === 400) {
                     setError(error.data.password.join("\n"));

@@ -38,7 +38,8 @@ const SignIn: React.FC = () => {
             const user = await signinUser({ email, password }, rememberMe);
             setUser(user);
             navigate(-1);
-        } catch (error: any) {      // eslint-disable-line
+        } catch (error: any) {
+            // eslint-disable-line
             console.log(error);
             if (error.response.status === 401) {
                 setError("Invalid email or password.");

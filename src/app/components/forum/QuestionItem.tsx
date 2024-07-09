@@ -1,22 +1,14 @@
 import { Question } from "../../types/Question";
 import UserAvatar from "../generic/UserAvatar";
 import IconText from "../generic/IconText";
-import TagDisplay from "../generic/TagDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
 import { formatViews } from "../../../common/utils/helper";
-
-import Card from "@mui/material/Card";
-import CardHeader from "@mui/material/CardHeader";
-import CardContent from "@mui/material/CardContent";
-import CardActions from "@mui/material/CardActions";
-import CardActionArea from "@mui/material/CardActionArea";
-import Typography from "@mui/material/Typography";
-import Stack from "@mui/material/Stack";
+import { Card, CardHeader, CardContent, CardActions, CardActionArea, Typography, Stack, Chip } from "@mui/material";
+import React from "react";
 import RecommendIcon from "@mui/icons-material/Recommend";
 import ChatIcon from "@mui/icons-material/Chat";
 import BarChartIcon from "@mui/icons-material/BarChart";
-import React from "react";
 import { Link } from "react-router-dom";
 
 interface QuestionItemProps {
@@ -47,9 +39,11 @@ const QuestionItem: React.FC<QuestionItemProps> = ({ question }) => {
                     <Typography variant="body2">{question.body}</Typography>
                 </CardContent>
                 <CardActions sx={{ display: "grid", p: 1 }}>
-                    {/* Tags */}
-                    <TagDisplay tags={question.tags} />
-                    {/* votes, answers, views */}
+                    <Stack direction={"row"} spacing={1}>
+                        {question.tags.map((tag) => (
+                            <Chip key={tag.id} label={tag.text} variant="outlined" />
+                        ))}
+                    </Stack>
                     <Stack direction={"row"} spacing={3} color={"dimgray"} p={1}>
                         <IconText icon={<RecommendIcon />} text={question.votes.toString()} />
                         <IconText

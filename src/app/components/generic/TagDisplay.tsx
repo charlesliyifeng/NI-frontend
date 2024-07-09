@@ -1,13 +1,6 @@
 import { Tag } from "../../types/Tag";
-
 import React from "react";
-import { styled } from "@mui/material/styles";
-import Chip from "@mui/material/Chip";
-import Box from "@mui/material/Box";
-
-const ListItem = styled("li")(({ theme }) => ({
-    margin: theme.spacing(0.5),
-}));
+import { Box, Chip } from "@mui/material";
 
 interface TagDisplayProps {
     tags: Tag[];
@@ -15,24 +8,10 @@ interface TagDisplayProps {
 
 const TagDisplay: React.FC<TagDisplayProps> = ({ tags }) => {
     return (
-        <Box
-            sx={{
-                display: "flex",
-                justifyContent: "left",
-                flexWrap: "wrap",
-                listStyle: "none",
-                p: 0.5,
-                m: 0,
-            }}
-            component="ul"
-        >
-            {tags.map((tag: Tag) => {
-                return (
-                    <ListItem key={tag.id}>
-                        <Chip label={tag.text} clickable={false} color="primary" />
-                    </ListItem>
-                );
-            })}
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+            {tags.map((tag) => (
+                <Chip key={tag.id} label={tag.text} sx={{ margin: "2px" }} />
+            ))}
         </Box>
     );
 };

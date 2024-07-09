@@ -4,10 +4,8 @@ export type Tag = {
 };
 
 export function newTag(text = ""): Tag {
-    const tag: Tag = {
+    return {
         id: text,
         text: text,
     };
-
-    return tag;
 }

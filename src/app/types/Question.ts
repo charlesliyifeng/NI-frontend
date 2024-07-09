@@ -1,6 +1,5 @@
 import { Comment } from "./Comment";
 import { User, newUser } from "./User";
-import { Tag } from "./Tag";
 
 export type Question = {
     id: number;
@@ -18,6 +17,18 @@ export type Question = {
     comments: Comment[];
 };
 
+export type Tag = {
+    id: string;
+    text: string;
+};
+
+export function newTag(text = ""): Tag {
+    return {
+        id: text,
+        text: text,
+    };
+}
+
 export function newQuestion(author = newUser(), title = "", body = "", tags: Tag[] = []): Question {
     const question: Question = {
         id: -1,
@@ -31,7 +42,7 @@ export function newQuestion(author = newUser(), title = "", body = "", tags: Tag
         answersCount: 0,
         accepted: false,
         views: 0,
-        tags: tags,
+        tags,
         comments: [],
     };
 
