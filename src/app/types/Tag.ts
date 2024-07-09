@@ -1,6 +1,6 @@
 export type Tag = {
     id: number;
-    name: string;
+    label: string;
     description: string;
     count: number;
 };
@@ -8,7 +8,7 @@ export type Tag = {
 export function newTag(name = "", description = ""): Tag {
     const tag: Tag = {
         id: -1,
-        name: name,
+        label: name,
         description: description,
         count: 0,
     };

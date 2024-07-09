@@ -14,7 +14,7 @@ const TagItem: React.FC<TagItemProps> = ({ tag }) => {
                 <CardContent>
                     <Stack direction={"column"} spacing={2}>
                         <Box>
-                            <Chip label={tag.name} color="primary" />
+                            <Chip label={tag.label} color="primary" />
                         </Box>
                         <Typography variant="body1">{tag.description}</Typography>
                         <Typography variant="subtitle1">{tag.count} questions</Typography>

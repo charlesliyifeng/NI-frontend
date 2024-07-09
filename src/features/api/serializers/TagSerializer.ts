@@ -6,7 +6,7 @@ import { Tag } from "../../../app/types/Tag";
 class TagSerializer extends Serializer<Tag> {
     public serialize(tag: Partial<Tag>) {
         return {
-            name: tag.name,
+            name: tag.label,
             description: tag.description,
         };
     }
@@ -14,7 +14,7 @@ class TagSerializer extends Serializer<Tag> {
     public deserialize(data: any): Tag {
         return {
             id: data.id,
-            name: data.name,
+            label: data.name,
             description: data.description,
             count: data.count,
         };

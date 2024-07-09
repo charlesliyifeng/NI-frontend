@@ -62,6 +62,18 @@ const questionApi = apiSlice.injectEndpoints({
                 data: questionSerializer.serialize(question),
             }),
             invalidatesTags: (result, error, arg) => [{ type: "Question", id: arg.id }],
+            async onQueryStarted(question, { dispatch, queryFulfilled }) {
+                const patchResult = dispatch(
+                    questionApi.util.updateQueryData("getQuestion", question.id, (q) => {
+                        Object.assign(q, question);
+                    }),
+                );
+                try {
+                    await queryFulfilled;
+                } catch {
+                    patchResult.undo();
+                }
+            },
         }),
         deleteQuestion: build.mutation<void, number>({
             query: (id) => ({ url: `/NI-api/question/${id}`, method: "DELETE" }),

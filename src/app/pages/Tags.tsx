@@ -13,7 +13,7 @@ const Tags: React.FC = () => {
 
     function filterTags(tags: Tag[]) {
         // filter tags by query
-        return tags.filter((tag: Tag) => tag.name.toLowerCase().includes(query.toLowerCase()));
+        return tags.filter((tag: Tag) => tag.label.toLowerCase().includes(query.toLowerCase()));
     }
 
     useEffect(() => {

@@ -17,6 +17,7 @@ class QuestionSerializer extends Serializer<Question> {
         return {
             title: question.title,
             body: question.body,
+            tags: question.tags.map((tag) => tag.id),
         };
     }
 

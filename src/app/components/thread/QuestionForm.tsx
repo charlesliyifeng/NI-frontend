@@ -1,6 +1,9 @@
 import { Question } from "../../types/Question";
+import { Tag } from "../../types/Tag";
+import TagInput from "../generic/TagInput";
+import { useGetTagsQuery } from "../../../features/api/tagSlice";
 
-import React from "react";
+import React, { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -14,8 +17,12 @@ interface QuestionFormProps {
 }
 
 const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange, onSubmit, onCancel }) => {
-    const [titleError, setTitleError] = React.useState<string>("");
-    const [bodyError, setBodyError] = React.useState<string>("");
+    const [titleError, setTitleError] = useState<string>("");
+    const [bodyError, setBodyError] = useState<string>("");
+    const [tagError, setTagError] = useState<string>("");
+    const tags = question.tags;
+    const setTags = (tags: Tag[]) => onQuestionChange({ ...question, tags });
+    const { data: allTags } = useGetTagsQuery();
 
     function onTitleChange(title: string) {
         onQuestionChange({ ...question, title });
@@ -42,6 +49,10 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
         if (!question.body) {
             error = true;
             setBodyError("Body cannot be empty");
+        }
+        if (tags.length > 5) {
+            error = true;
+            setTagError("Cannot have more than 5 tags");
         }
         if (error) {
             console.log("error");
@@ -76,7 +87,7 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
                     ".MuiInputBase-input": { fontSize: "large" },
                 }}
             />
-            {/* TODO: edit Tags */}
+
             <TextField
                 id="question-body"
                 name="question-body"
@@ -93,6 +104,15 @@ const QuestionForm: React.FC<QuestionFormProps> = ({ question, onQuestionChange,
                     ".MuiInputBase-input": { fontSize: "large" },
                 }}
             />
+
+            <TagInput
+                tags={tags}
+                onTagsChange={setTags}
+                tagError={tagError}
+                setTagError={setTagError}
+                allTags={allTags}
+            />
+
             <Stack direction="row" spacing={2}>
                 <Button type="reset">Cancel</Button>
                 <Button type="submit">Post</Button>

@@ -17,8 +17,8 @@ const TagForm: React.FC<TagFormProps> = ({ tag, onTagChange, onSubmit, onCancel 
     const [nameError, setNameError] = React.useState<string>("");
     const [descriptionError, setDescriptionError] = React.useState<string>("");
 
-    function onNameChange(name: string) {
-        onTagChange({ ...tag, name });
+    function onNameChange(label: string) {
+        onTagChange({ ...tag, label });
         setNameError("");
     }
 
@@ -31,17 +31,21 @@ const TagForm: React.FC<TagFormProps> = ({ tag, onTagChange, onSubmit, onCancel 
         event.preventDefault();
 
         let error: boolean = false;
-        if (!tag.name) {
+        if (!tag.label) {
             error = true;
             setNameError("Name cannot be empty");
         }
-        if (tag.name.length > 50) {
+        if (tag.label.length > 50) {
             error = true;
             setNameError("Name cannot be longer than 50 characters");
         }
         if (tag.description.length > 500) {
             error = true;
             setDescriptionError("Description cannot be longer than 500 characters");
+        }
+        if (!/^[a-zA-Z 0-9.,+-]*$/.test(tag.label)) {
+            error = true;
+            setNameError("Name cannot contain special characters");
         }
         if (error) {
             console.log("error");
@@ -68,7 +72,7 @@ const TagForm: React.FC<TagFormProps> = ({ tag, onTagChange, onSubmit, onCancel 
                 label="Tag name"
                 error={!!nameError}
                 helperText={nameError}
-                value={tag.name}
+                value={tag.label}
                 onChange={(event) => onNameChange(event.target.value)}
                 fullWidth
                 margin="normal"
