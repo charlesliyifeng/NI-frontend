@@ -1,12 +1,16 @@
 export type Tag = {
-    id: string;
-    text: string;
+    id: number;
+    label: string;
+    description: string;
+    count: number;
 };
 
-export function newTag(text = ""): Tag {
+export function newTag(name = "", description = ""): Tag {
     const tag: Tag = {
-        id: text,
-        text: text,
+        id: -1,
+        label: name,
+        description: description,
+        count: 0,
     };
 
     return tag;

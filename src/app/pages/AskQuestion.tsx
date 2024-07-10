@@ -1,3 +1,5 @@
+/* eslint @typescript-eslint/no-explicit-any: 0 */
+
 import { Question, newQuestion } from "../types/Question";
 import QuestionForm from "../components/thread/QuestionForm";
 import { useAuth } from "../contexts/auth.context";
@@ -22,10 +24,16 @@ const AskQuestion: React.FC = () => {
             try {
                 const id = await createQuestion(question).unwrap();
                 navigate(`/question/${id}`);
-            } catch (error) {
-                console.log(error);
+                return true;
+            } catch (error: any) {
+                if (error.status === 400) {
+                    return false;
+                } else {
+                    throw error;
+                }
             }
         }
+        return true;
     }
 
     function handleQuestionCancel() {

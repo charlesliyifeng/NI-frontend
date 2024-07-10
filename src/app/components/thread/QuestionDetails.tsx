@@ -1,3 +1,5 @@
+/* eslint @typescript-eslint/no-explicit-any: 0 */
+
 import QuestionForm from "./QuestionForm";
 import { Question } from "../../types/Question";
 import UserAvatar from "../generic/UserAvatar";
@@ -67,10 +69,16 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
             try {
                 updateQuestion(localQuestion).unwrap();
                 setEditMode(false);
-            } catch (error) {
-                console.log(error);
+                return true;
+            } catch (error: any) {
+                if (error.status === 400) {
+                    return false;
+                } else {
+                    throw error;
+                }
             }
         }
+        return true;
     }
 
     async function handleVote(vote: number) {

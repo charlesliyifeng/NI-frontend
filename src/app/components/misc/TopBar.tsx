@@ -8,7 +8,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import Box from "@mui/material/Box";
 // eslint-disable-next-line
 import MuiAppBar, { AppBarProps as muiAppBarProps } from "@mui/material/AppBar";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 interface AppBarProps extends muiAppBarProps {
@@ -43,10 +43,16 @@ interface TopBarProps {
 const TopBar: React.FC<TopBarProps> = ({ toggleDrawer, open, drawerWidth }) => {
     const [searchParams] = useSearchParams();
     const q = searchParams.get("q") || "";
+    const [searchValue, setSearchValue] = useState(q);
     const navigate = useNavigate();
 
+    // Update search value when query changes
+    useEffect(() => {
+        setSearchValue(q);
+    }, [q]);
+
     function handleSearch(value: string) {
-        navigate(`/search?q=${value}`);
+        navigate(`/forum/search?q=${value}`);
     }
 
     return (
@@ -68,7 +74,7 @@ const TopBar: React.FC<TopBarProps> = ({ toggleDrawer, open, drawerWidth }) => {
                 >
                     <MenuIcon />
                 </IconButton>
-                <SearchBar defaultValue={q} onSearch={handleSearch} />
+                <SearchBar value={searchValue} onValueChange={setSearchValue} onSearch={handleSearch} />
                 <Box marginLeft={"36px"}>
                     <TopBarOptions />
                 </Box>

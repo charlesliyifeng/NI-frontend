@@ -1,6 +1,8 @@
 import ForumOverview from "../components/forum/ForumOverview";
-import useQueryParams from "../../common/hooks/useQueryParams.hook";
 import QuestionsList from "../components/forum/QuestionsList";
+import LoadingSpinner from "../components/generic/LoadingSpinner";
+import BasicPagination from "../components/generic/BasicPagination";
+import useQueryParams from "../../common/hooks/useQueryParams.hook";
 import { useGetQuestionsQuery } from "../../features/api/questionSlice";
 
 import Box from "@mui/material/Box";
@@ -18,13 +20,15 @@ const Forum: React.FC = () => {
     */
 
     const { queryParams, setQueryParams } = useQueryParams();
-    const { data: questions, isLoading, isSuccess } = useGetQuestionsQuery();
+    const { data, isSuccess, isFetching } = useGetQuestionsQuery(queryParams);
 
-    if (isLoading) {
-        return <div>Loading...</div>;
-    } else if (!isSuccess) {
-        return <div>Error</div>;
+    if (!isSuccess) {
+        return <div></div>;
     }
+
+    const questions = data.results;
+    const count = data.count;
+    const pageCount = Math.ceil(count / 10);
 
     return (
         <Box
@@ -45,18 +49,18 @@ const Forum: React.FC = () => {
                         <ForumOverview
                             queryParams={queryParams}
                             setQueryParams={setQueryParams}
-                            questionsCount={questions.length}
+                            questionsCount={count}
                         />
                     </Grid>
 
                     {/* Questions List */}
                     <Grid item xs={12}>
-                        <QuestionsList questions={questions} />
+                        {!isFetching ? <QuestionsList questions={questions} /> : <LoadingSpinner />}
                     </Grid>
 
                     {/* Pagination */}
                     <Grid item xs={12}>
-                        {/* Pagination */}
+                        <BasicPagination count={pageCount} />
                     </Grid>
                 </Grid>
             </Container>
