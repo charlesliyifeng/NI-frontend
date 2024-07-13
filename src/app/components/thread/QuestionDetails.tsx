@@ -82,6 +82,9 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
     }
 
     async function handleVote(vote: number) {
+        if (user.id === 0) {
+            return;
+        }
         if (user.id === -1) {
             navigate("/signin");
             return;

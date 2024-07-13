@@ -39,7 +39,6 @@ const App: React.FC = () => {
                     <Route index element={<Forum />} />
                     <Route path="search" element={<Search />} />
                 </Route>
-                <Route path="solution" element={<Solution />} />
                 <Route path="tags" element={<ForumPageLayout />}>
                     <Route index element={<Tags />} />
                     <Route element={<ProtectedRoutes />}>
@@ -53,6 +52,9 @@ const App: React.FC = () => {
                     <Route path=":id">
                         <Route index element={<Thread />} />
                     </Route>
+                </Route>
+                <Route element={<ProtectedRoutes />}>
+                    <Route path="solution" element={<Solution />} />
                 </Route>
             </Route>,
         ),
