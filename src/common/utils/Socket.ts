@@ -2,6 +2,7 @@
 /* eslint @typescript-eslint/no-unused-vars: 0 */
 
 import { Dictionary } from "./types";
+import { TokenManager } from "./TokenManager";
 
 class Socket {
     private socket: WebSocket | null;
@@ -20,7 +21,7 @@ class Socket {
 
     connect() {
         if (!this.socket) {
-            this.socket = new WebSocket(this.url);
+            this.socket = new WebSocket(this.url + `?token=${TokenManager.getToken()}`);
 
             // add listeners
             for (const eventName in this.listeners) {
