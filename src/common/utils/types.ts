@@ -5,7 +5,7 @@ export interface Dictionary<T> {
 /**
  * Make one property in T required
  */
-export type WithRequired<T, K extends keyof T> = T & { [P in K]-?: T[P] };
+export type WithRequired<T, K extends keyof T> = Partial<T> & { [P in K]-?: T[P] };
 
 export interface ListResponse<T> {
     count: number;
