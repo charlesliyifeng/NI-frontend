@@ -58,6 +58,7 @@ const Profile: React.FC = () => {
         if (!loadingUpdateProfile && loadedTargetUser) {
             try {
                 await updateProfile({ id: targetUser.id, [editField]: editValue }).unwrap();
+                setError("");
             } catch (error) {
                 setError("Failed to update, please try again.");
             }
