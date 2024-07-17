@@ -59,7 +59,7 @@ const Home: React.FC = () => {
             sx={{ bgcolor: "#F9FEFF" }}
         >
             <img src={Logo} alt="Logo" style={{ width: "300px", height: "auto", marginBottom: 10 }} />
-            {user.id !== -1 ? (
+            {user.id > 0 ? (
                 <Stack direction="row" alignItems="center" spacing={1} marginBottom={3}>
                     <Typography
                         variant="h6"
@@ -103,7 +103,7 @@ const Home: React.FC = () => {
                 >
                     Go to Forum
                 </Button>
-                {user.id !== -1 ? (
+                {user.id > 0 ? (
                     <Box display="flex" flexDirection="column" gap={2}>
                         <Button
                             variant="outlined"

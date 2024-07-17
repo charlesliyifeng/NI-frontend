@@ -46,6 +46,6 @@ const axiosBaseQuery =
 export const apiSlice = createApi({
     reducerPath: "api",
     baseQuery: axiosBaseQuery({ baseUrl: BACKEND_URL }),
-    tagTypes: ["Question", "Answer", "Tag", "User"],
+    tagTypes: ["Question", "Answer", "Tag", "User", "Conversation"],
     endpoints: () => ({}),
 });

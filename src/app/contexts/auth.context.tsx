@@ -20,7 +20,7 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-    const [currentUser, setCurrentUser] = React.useState<User>(newUser());
+    const [currentUser, setCurrentUser] = React.useState<User>(newUser(0));
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -29,6 +29,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 setCurrentUser(user);
                 console.info("User signed in");
             } catch (err) {
+                setCurrentUser(newUser(-1));
                 console.info("No user signed in");
             }
         };

@@ -5,6 +5,8 @@ import {
     sendMessage,
     clearMessageHistory,
 } from "../../features/chatbot/socketMiddleware";
+import { useGetConversationsQuery } from "../../features/api/conversationSlice";
+import ConversationsSideBar from "../components/misc/ConversationsSideBar";
 
 import React, { useState, useRef, useEffect } from "react";
 import { Box, Typography, Paper, Divider, TextField, IconButton, Button, Stack } from "@mui/material";
@@ -23,6 +25,9 @@ const Solution: React.FC = () => {
 
     const dispatch = useAppDispatch();
     const { messages, isLoading } = useAppSelector((state) => state.messages);
+
+    const { data: conversations, isSuccess } = useGetConversationsQuery();
+    const [selected, setSelected] = useState<number>(-1);
 
     // Effect hook to setup and cleanup the WebSocket connection
     useEffect(() => {
@@ -98,104 +103,117 @@ const Solution: React.FC = () => {
         }
     }
 
+    if (!isSuccess) {
+        return <div></div>;
+    }
+
     return (
-        <Box
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-            justifyContent="center"
-            minHeight="100vh"
-            padding={1}
-            sx={{ bgcolor: "#83AF9B" }}
-        >
-            <IconButton onClick={() => navigate(-1)} sx={{ position: "absolute", top: 20, left: 20 }}>
-                <ArrowBackIcon />
-            </IconButton>
-            <Paper
-                elevation={10}
-                sx={{
-                    padding: 4,
-                    maxWidth: "900px",
-                    width: "100%",
-                    borderRadius: 4,
-                    marginBottom: 4,
-                    overflowY: "auto",
-                    maxHeight: "75vh",
-                    boxShadow: "0 4px 8px rgba(0,0,0,0.3)",
-                    background: "#ffffff",
-                }}
+        <Box display={"flex"}>
+            <ConversationsSideBar
+                drawerWidth={200}
+                conversations={conversations}
+                selected={selected}
+                setSelected={setSelected}
+            />
+            <Box
+                component="main"
+                display="flex"
+                flexDirection="column"
+                alignItems="center"
+                justifyContent="center"
+                minHeight="100vh"
+                padding={1}
+                sx={{ flexGrow: 1, bgcolor: "#83AF9B" }}
             >
-                <Typography
-                    variant="h5"
-                    marginBottom={2}
-                    align="center"
+                <IconButton onClick={() => navigate(-1)} sx={{ position: "absolute", top: 20, left: 20 }}>
+                    <ArrowBackIcon />
+                </IconButton>
+                <Paper
+                    elevation={10}
                     sx={{
-                        textShadow: `
-                        1px 1px 1px rgba(0, 0, 0, 0.1),
-                        2px 2px 2px rgba(0, 0, 0, 0.2),
-                        3px 3px 3px rgba(0, 0, 0, 0.1)`,
-                        color: "green",
-                        fontStyle: "italic",
-                        fontFamily: "Georgia",
+                        padding: 4,
+                        maxWidth: "900px",
+                        width: "100%",
+                        borderRadius: 4,
+                        marginBottom: 4,
+                        overflowY: "auto",
+                        maxHeight: "75vh",
+                        boxShadow: "0 4px 8px rgba(0,0,0,0.3)",
+                        background: "#ffffff",
                     }}
                 >
-                    Solutions generated from Natural Intelligence
-                </Typography>
-                <Divider sx={{ marginBottom: 2 }} />
-                {messages.map((msg, index) => renderMessage(msg, index))}
-                <div ref={messagesEndRef} /> {/* Invisible element to help scroll into view */}
-                <Stack direction="row" spacing={2} paddingTop={2}>
-                    <Button
-                        variant="contained"
-                        color="secondary"
-                        onClick={handleAskInForum}
-                        disabled={messages.length === 0}
-                        sx={{ marginTop: 2, alignSelf: "center" }}
+                    <Typography
+                        variant="h5"
+                        marginBottom={2}
+                        align="center"
+                        sx={{
+                            textShadow: `
+                            1px 1px 1px rgba(0, 0, 0, 0.1),
+                            2px 2px 2px rgba(0, 0, 0, 0.2),
+                            3px 3px 3px rgba(0, 0, 0, 0.1)`,
+                            color: "green",
+                            fontStyle: "italic",
+                            fontFamily: "Georgia",
+                        }}
                     >
-                        Ask in Forum
-                    </Button>
-                    <Button
-                        variant="contained"
-                        color="warning"
-                        onClick={handleResetChat}
-                        disabled={messages.length === 0}
-                        sx={{ marginTop: 2, alignSelf: "center" }}
-                    >
-                        Reset Chat
-                    </Button>
-                </Stack>
-            </Paper>
-            <Paper
-                elevation={10}
-                sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    padding: 2,
-                    maxWidth: "800px",
-                    width: "100%",
-                    borderRadius: 4,
-                    position: "fixed",
-                    bottom: 20,
-                    bgcolor: "#ffffff",
-                    boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
-                }}
-                component="form"
-                noValidate
-                autoComplete="off"
-                onSubmit={handleSendQuestion}
-            >
-                <TextField
-                    fullWidth
-                    variant="outlined"
-                    placeholder="Ask another question..."
-                    value={currentQuestion}
-                    onChange={(e) => setCurrentQuestion(e.target.value)}
-                    sx={{ marginRight: 2 }}
-                />
-                <IconButton color="primary" type="submit" disabled={currentQuestion.trim() === "" || isLoading}>
-                    <SendIcon />
-                </IconButton>
-            </Paper>
+                        Solutions generated from Natural Intelligence
+                    </Typography>
+                    <Divider sx={{ marginBottom: 2 }} />
+                    {messages.map((msg, index) => renderMessage(msg, index))}
+                    <div ref={messagesEndRef} /> {/* Invisible element to help scroll into view */}
+                    <Stack direction="row" spacing={2} paddingTop={2}>
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            onClick={handleAskInForum}
+                            disabled={messages.length === 0}
+                            sx={{ marginTop: 2, alignSelf: "center" }}
+                        >
+                            Ask in Forum
+                        </Button>
+                        <Button
+                            variant="contained"
+                            color="warning"
+                            onClick={handleResetChat}
+                            disabled={messages.length === 0}
+                            sx={{ marginTop: 2, alignSelf: "center" }}
+                        >
+                            Reset Chat
+                        </Button>
+                    </Stack>
+                </Paper>
+                <Paper
+                    elevation={10}
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        padding: 2,
+                        maxWidth: "800px",
+                        width: "100%",
+                        borderRadius: 4,
+                        position: "fixed",
+                        bottom: 20,
+                        bgcolor: "#ffffff",
+                        boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+                    }}
+                    component="form"
+                    noValidate
+                    autoComplete="off"
+                    onSubmit={handleSendQuestion}
+                >
+                    <TextField
+                        fullWidth
+                        variant="outlined"
+                        placeholder="Ask another question..."
+                        value={currentQuestion}
+                        onChange={(e) => setCurrentQuestion(e.target.value)}
+                        sx={{ marginRight: 2 }}
+                    />
+                    <IconButton color="primary" type="submit" disabled={currentQuestion.trim() === "" || isLoading}>
+                        <SendIcon />
+                    </IconButton>
+                </Paper>
+            </Box>
         </Box>
     );
 };
