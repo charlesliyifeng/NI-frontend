@@ -1,5 +1,7 @@
 import { useAuth } from "../contexts/auth.context";
-//import { updateUser } from "../lib/api/user";
+import { getIdParam } from "../../common/utils/helper";
+import { useGetUserQuery, useUpdateProfileMutation } from "../../features/api/userSlice";
+
 import React, { useState } from "react";
 import {
     Box,
@@ -21,7 +23,13 @@ import EditIcon from "@mui/icons-material/Edit";
 import { useNavigate } from "react-router-dom";
 
 const Profile: React.FC = () => {
-    const { user, setUser } = useAuth();
+    const id = getIdParam();
+    const { user } = useAuth();
+    const isOwner = user.id === id;
+
+    const { data: targetUser, isSuccess: loadedTargetUser } = useGetUserQuery(id);
+    const [updateProfile, { isLoading: loadingUpdateProfile }] = useUpdateProfileMutation();
+
     const [editField, setEditField] = useState("");
     const [editValue, setEditValue] = useState("");
     const [open, setOpen] = useState(false);
@@ -40,20 +48,27 @@ const Profile: React.FC = () => {
     };
 
     const handleSave = async () => {
+        /*
         const updatedUser = {
-            ...user,
+            ...targetUser,
             [editField]: editValue,
         };
+        */
 
-        try {
-            //const response = await updateUser(updatedUser);
-            //setUser(response);
-            setUser(updatedUser);
+        if (!loadingUpdateProfile && loadedTargetUser) {
+            try {
+                await updateProfile({ id: targetUser.id, [editField]: editValue }).unwrap();
+                setError("");
+            } catch (error) {
+                setError("Failed to update, please try again.");
+            }
             setOpen(false);
-        } catch (error) {
-            setError("Failed to update, please try again.");
         }
     };
+
+    if (!loadedTargetUser) {
+        return <div></div>;
+    }
 
     return (
         <Box
@@ -73,15 +88,15 @@ const Profile: React.FC = () => {
                     <Avatar
                         sx={{ width: 80, height: 80, marginBottom: 2 }}
                         src="https://upload.wikimedia.org/wikipedia/en/thumb/3/33/Patrick_Star.svg/1200px-Patrick_Star.svg.png"
-                        alt={user.username}
+                        alt={targetUser.username}
                     >
-                        {user.username.charAt(0).toUpperCase()}
+                        {targetUser.username.charAt(0).toUpperCase()}
                     </Avatar>
                     <Typography variant="h5" gutterBottom align="center">
-                        {user.username}
+                        {targetUser.username}
                     </Typography>
                     <Typography variant="body1" color="textSecondary" align="center">
-                        {user.email}
+                        {targetUser.email}
                     </Typography>
                     {error && (
                         <Typography color="error" marginBottom={3}>
@@ -95,11 +110,11 @@ const Profile: React.FC = () => {
                     </Typography>
                     <Box display="flex" flexDirection="column" gap={2}>
                         {[
-                            { label: "Description", value: user.description || "" },
-                            { label: "Education", value: user.education || "" },
-                            { label: "Gender", value: user.gender || "" },
-                            { label: "Age", value: user.age === -1 ? "" : String(user.age) },
-                            { label: "Hobby", value: user.hobby || "" },
+                            { label: "Description", value: targetUser.description || "" },
+                            { label: "Education", value: targetUser.education || "" },
+                            { label: "Gender", value: targetUser.gender || "" },
+                            { label: "Age", value: !targetUser.age ? "" : String(targetUser.age) },
+                            { label: "Hobby", value: targetUser.hobby || "" },
                         ].map((field) => (
                             <Box key={field.label} display="flex" alignItems="center">
                                 <Typography variant="subtitle1" color="textSecondary" flexGrow={1}>
@@ -108,12 +123,14 @@ const Profile: React.FC = () => {
                                 <Typography variant="body2" flexGrow={1} align="center">
                                     {field.value}
                                 </Typography>
-                                <IconButton
-                                    onClick={() => handleClickOpen(field.label.toLowerCase(), field.value)}
-                                    sx={{ padding: 0 }}
-                                >
-                                    <EditIcon fontSize="small" sx={{ opacity: 0.5 }} />
-                                </IconButton>
+                                {isOwner && (
+                                    <IconButton
+                                        onClick={() => handleClickOpen(field.label.toLowerCase(), field.value)}
+                                        sx={{ padding: 0 }}
+                                    >
+                                        <EditIcon fontSize="small" sx={{ opacity: 0.5 }} />
+                                    </IconButton>
+                                )}
                             </Box>
                         ))}
                     </Box>
