@@ -9,6 +9,7 @@ import Profile from "./pages/Profile";
 import Thread from "./pages/Thread";
 import AskQuestion from "./pages/AskQuestion";
 import Tags from "./pages/Tags";
+import PageNotFound from "./pages/PageNotFound";
 import NewTag from "./pages/NewTag";
 import ForgetPassword from "./pages/ForgetPassword";
 import ForumPageLayout from "./templates/ForumPageLayout";
@@ -35,6 +36,7 @@ const App: React.FC = () => {
                 <Route path="signup" element={<SignUp />} />
                 <Route path="user/:id" element={<Profile />} />
                 <Route path="forget-password" element={<ForgetPassword />} />
+                <Route path="not-found" element={<PageNotFound />} />
                 <Route path="forum" element={<ForumPageLayout />}>
                     <Route index element={<Forum />} />
                     <Route path="search" element={<Search />} />
