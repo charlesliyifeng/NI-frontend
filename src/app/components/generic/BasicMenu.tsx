@@ -36,7 +36,7 @@ const BasicMenu: React.FC<BasicMenuProps> = ({ options, disabled }) => {
                 aria-haspopup="true"
                 onClick={handleClick}
                 onMouseDown={(e) => e.stopPropagation()}
-                disabled={disabled}
+                disabled={disabled || Object.keys(options).length === 0}
             >
                 <MoreVertIcon />
             </IconButton>

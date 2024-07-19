@@ -37,6 +37,7 @@ const SignIn: React.FC = () => {
 
     const handleSignIn = async () => {
         try {
+            setError("Signing in...");
             const user = await signinUser({ email, password }, rememberMe);
             setUser(user);
             navigate(-1);

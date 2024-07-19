@@ -26,9 +26,7 @@ interface QuestionItemProps {
 const QuestionItem: React.FC<QuestionItemProps> = ({ question }) => {
     const author = question.author;
 
-    const options = {
-        Save: () => console.log("Save"),
-    };
+    const options = {};
 
     return (
         <Card sx={{ display: "grid" }}>

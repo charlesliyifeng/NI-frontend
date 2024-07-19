@@ -95,9 +95,7 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
         }
     }
 
-    const options: Dictionary<() => void> = {
-        Save: () => console.log("Save"),
-    };
+    const options: Dictionary<() => void> = {};
 
     if (user.id === author.id) {
         options.Edit = handleEdit;
