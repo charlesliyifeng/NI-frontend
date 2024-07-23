@@ -93,7 +93,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ value, onValueChange, onSearch })
                 </SearchIconWrapper>
                 <StyledInputBase
                     id="search"
-                    placeholder={"Search… "}
+                    placeholder={"[tag] To search within a tag"}
                     value={value}
                     onChange={(e) => {
                         onValueChange(e.target.value);
