@@ -6,9 +6,10 @@ import Pagination from "@mui/material/Pagination";
 
 interface BasicPaginationProps {
     count: number;
+    isLoading: boolean;
 }
 
-const BasicPagination: React.FC<BasicPaginationProps> = ({ count }) => {
+const BasicPagination: React.FC<BasicPaginationProps> = ({ count, isLoading }) => {
     const { queryParams, setQueryParams } = useQueryParams();
     const page = parseInt(queryParams.page) || 1;
 
@@ -20,7 +21,7 @@ const BasicPagination: React.FC<BasicPaginationProps> = ({ count }) => {
 
     return (
         <Box p={1} sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100%" }}>
-            <Pagination count={count} page={page} onChange={handleChange} />
+            <Pagination count={count} page={page} onChange={handleChange} disabled={isLoading} />
         </Box>
     );
 };

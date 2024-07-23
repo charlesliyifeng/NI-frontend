@@ -40,13 +40,13 @@ const ForumOverview: React.FC<ForumOverviewProps> = ({ queryParams, setQueryPara
                             placeholder={"Sort by"}
                             choices={["Newest", "Votes", "Answers", "Views"]}
                             value={queryParams.sort || "Newest"}
-                            onChange={(value: string) => setQueryParams({ ...queryParams, sort: value })}
+                            onChange={(value: string) => setQueryParams({ ...queryParams, sort: value, page: "1" })}
                         />
                         <BasicSelect
                             placeholder={"Filter by"}
                             choices={["None", "Accepted", "Not Accepted", "No Answer"]}
                             value={queryParams.filter || "None"}
-                            onChange={(value: string) => setQueryParams({ ...queryParams, filter: value })}
+                            onChange={(value: string) => setQueryParams({ ...queryParams, filter: value, page: "1" })}
                         />
                     </Stack>
                 </Grid>

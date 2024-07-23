@@ -60,7 +60,7 @@ const Forum: React.FC = () => {
 
                     {/* Pagination */}
                     <Grid item xs={12}>
-                        <BasicPagination count={pageCount} />
+                        <BasicPagination count={pageCount} isLoading={isFetching} />
                     </Grid>
                 </Grid>
             </Container>
