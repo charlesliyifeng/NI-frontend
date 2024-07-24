@@ -4,7 +4,7 @@ import IconText from "../generic/IconText";
 import TagDisplay from "../generic/TagDisplay";
 import UserName from "../generic/UserName";
 import BasicMenu from "../generic/BasicMenu";
-import { formatViews } from "../../../common/utils/helper";
+import { formatViews, truncateText } from "../../../common/utils/helper";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -42,7 +42,7 @@ const QuestionItem: React.FC<QuestionItemProps> = ({ question }) => {
                     <Typography variant="h6" color={"black"} sx={{ fontWeight: "bold", fontSize: 16 }}>
                         {question.title}
                     </Typography>
-                    <Typography variant="body2">{question.body}</Typography>
+                    <Typography variant="body2">{truncateText(question.body, 300)}</Typography>
                 </CardContent>
                 <CardActions sx={{ display: "grid", p: 1 }}>
                     {/* Tags */}

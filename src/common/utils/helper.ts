@@ -58,3 +58,8 @@ export function getIdParam(): number {
         return -1;
     }
 }
+
+// truncate text
+export function truncateText(text: string, length: number): string {
+    return text.length > length ? text.slice(0, length) + "..." : text;
+}

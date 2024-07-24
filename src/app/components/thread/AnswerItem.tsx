@@ -115,7 +115,7 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer, question }) => {
     }
 
     const answerContent = (
-        <Typography variant="body1" sx={{ fontSize: 18 }}>
+        <Typography variant="body1" sx={{ fontSize: 18, whiteSpace: "pre-wrap" }}>
             {answer.body}
         </Typography>
     );

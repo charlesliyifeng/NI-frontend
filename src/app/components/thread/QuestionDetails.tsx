@@ -110,7 +110,7 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
             {/* Tags */}
             <TagDisplay tags={question.tags} />
             <Divider />
-            <Typography variant="body1" sx={{ fontSize: 18 }} padding={2}>
+            <Typography variant="body1" sx={{ fontSize: 18, whiteSpace: "pre-wrap" }} padding={2}>
                 {question.body}
             </Typography>
         </>
