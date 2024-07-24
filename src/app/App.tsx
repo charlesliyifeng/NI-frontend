@@ -36,7 +36,6 @@ const App: React.FC = () => {
                 <Route path="signup" element={<SignUp />} />
                 <Route path="user/:id" element={<Profile />} />
                 <Route path="forget-password" element={<ForgetPassword />} />
-                <Route path="not-found" element={<PageNotFound />} />
                 <Route path="forum" element={<ForumPageLayout />}>
                     <Route index element={<Forum />} />
                     <Route path="search" element={<Search />} />
@@ -56,6 +55,7 @@ const App: React.FC = () => {
                         <Route index element={<Thread />} />
                     </Route>
                 </Route>
+                <Route path="*" element={<PageNotFound />} />
             </Route>,
         ),
     );

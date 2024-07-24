@@ -75,7 +75,7 @@ const TopBar: React.FC<TopBarProps> = ({ toggleDrawer, open, drawerWidth }) => {
                     <MenuIcon />
                 </IconButton>
                 <SearchBar value={searchValue} onValueChange={setSearchValue} onSearch={handleSearch} />
-                <Box marginLeft={"36px"}>
+                <Box width={250} marginLeft={2}>
                     <TopBarOptions />
                 </Box>
             </Toolbar>
