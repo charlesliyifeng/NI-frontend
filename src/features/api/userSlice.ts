@@ -33,9 +33,8 @@ const userApi = apiSlice.injectEndpoints({
             transformResponse: (response) => userSerializer.deserialize(response),
             providesTags: (result, error, arg) => [{ type: "User", id: arg }],
         }),
-        createUser: build.mutation<User, SignupData>({
+        createUser: build.mutation<void, SignupData>({
             query: (data) => ({ url: `/auth/users/`, method: "POST", data }),
-            transformResponse: (response) => userSerializer.deserialize(response),
         }),
         deleteUser: build.mutation<void, void>({
             query: () => ({ url: `/auth/users/me/`, method: "DELETE" }),

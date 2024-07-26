@@ -60,6 +60,14 @@ const SignUp: React.FC = () => {
         return true;
     };
 
+    const validateUsername = (username: string) => {
+        if (username.length > 30) {
+            setError("Username must not exceed 30 characters.");
+            return false;
+        }
+        return true;
+    };
+
     const handleSignUp = async () => {
         if (!validateEmail(email)) {
             setError("Please enter a valid email");
@@ -70,14 +78,22 @@ const SignUp: React.FC = () => {
             return;
         }
 
+        if (!validateUsername(username)) {
+            return;
+        }
+
         if (!loadingCreateUser) {
             try {
+                setError("Creating user...");
                 await createUser({ email, password, username }).unwrap();
                 navigate("/SignIn");
             } catch (error: any) {
                 console.log(error);
                 if (error.status === 400) {
-                    setError(error.data.password.join("\n"));
+                    const emailError: string[] = error.data.email || [];
+                    const passwordError: string[] = error.data.password || [];
+                    const errorMsg = [...emailError, ...passwordError].join("\n");
+                    setError(errorMsg);
                 } else {
                     setError("Failed to create user.");
                 }
