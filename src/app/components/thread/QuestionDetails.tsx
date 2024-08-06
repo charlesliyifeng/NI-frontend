@@ -142,7 +142,7 @@ const QuestionDetails: React.FC<QuestionDetailsProps> = ({ question }) => {
                 <Stack direction={"row"} spacing={3} color={"dimgray"} alignItems={"center"} p={1}>
                     <VoteDisplay votes={question.votes} onVote={handleVote} currentVote={question.userVote} />
                     <IconText
-                        icon={<ChatIcon color={question.accepted ? "success" : "inherit"} />}
+                        icon={<ChatIcon color={question.acceptedAnswer !== -1 ? "success" : "inherit"} />}
                         text={question.answersCount.toString()}
                     />
                 </Stack>

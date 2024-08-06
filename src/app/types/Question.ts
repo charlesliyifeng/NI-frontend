@@ -12,7 +12,7 @@ export type Question = {
     votes: number;
     userVote: number;
     answersCount: number;
-    accepted: boolean;
+    acceptedAnswer: number;
     views: number;
     tags: Tag[];
     comments: Comment[];
@@ -29,7 +29,7 @@ export function newQuestion(author = newUser(), title = "", body = "", tags: Tag
         votes: 0,
         userVote: 0,
         answersCount: 0,
-        accepted: false,
+        acceptedAnswer: -1,
         views: 0,
         tags: tags,
         comments: [],

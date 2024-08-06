@@ -13,11 +13,12 @@ class QuestionSerializer extends Serializer<Question> {
         this.tagSerializer = new TagSerializer();
     }
 
-    public serialize(question: Question) {
+    public serialize(question: Partial<Question>) {
         return {
             title: question.title,
             body: question.body,
-            tags: question.tags.map((tag) => tag.id),
+            tags: question.tags?.map((tag) => tag.id) ?? undefined,
+            accepted_answer: question.acceptedAnswer === -1 ? undefined : question.acceptedAnswer,
         };
     }
 
@@ -32,7 +33,7 @@ class QuestionSerializer extends Serializer<Question> {
             votes: data.votes,
             userVote: data.current_user_vote,
             answersCount: data.answers_count,
-            accepted: data.accepted_answer,
+            acceptedAnswer: data.accepted_answer ?? -1,
             views: data.views,
             tags: this.tagSerializer.deserializeList(data.tags),
             comments: [],

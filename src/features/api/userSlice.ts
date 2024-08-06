@@ -96,5 +96,8 @@ async function getTokens(data: SigninData): Promise<Tokens> {
 
 export async function getCurrentUser(): Promise<User> {
     const response = await api.get("/auth/users/me/");
+    if (!response.data.id) {
+        throw new Error("User not found");
+    }
     return response.data;
 }

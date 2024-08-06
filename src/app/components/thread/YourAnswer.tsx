@@ -23,7 +23,7 @@ const YourAnswer: React.FC<YourAnswerProps> = ({ onAnswerSubmit }) => {
         const form = event.currentTarget;
         const formData = new FormData(form);
         const body = formData.get("your-answer") as string;
-        console.log(body);
+        //console.log(body);
         if (!body) {
             setError(true);
             return;

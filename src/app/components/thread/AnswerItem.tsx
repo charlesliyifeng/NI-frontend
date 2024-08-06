@@ -107,7 +107,7 @@ const AnswerItem: React.FC<AnswerItemProps> = ({ answer, question }) => {
     }
 
     if (user.id === question.author.id) {
-        if (!question.accepted) {
+        if (question.acceptedAnswer === -1) {
             options.Accept = () => handleAccept(true);
         } else if (answer.accepted) {
             options.Unaccept = () => handleAccept(false);

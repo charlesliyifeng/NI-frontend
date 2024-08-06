@@ -51,7 +51,7 @@ const QuestionItem: React.FC<QuestionItemProps> = ({ question }) => {
                     <Stack direction={"row"} spacing={3} color={"dimgray"} p={1}>
                         <IconText icon={<RecommendIcon />} text={question.votes.toString()} />
                         <IconText
-                            icon={<ChatIcon color={question.accepted ? "success" : "inherit"} />}
+                            icon={<ChatIcon color={question.acceptedAnswer !== -1 ? "success" : "inherit"} />}
                             text={question.answersCount.toString()}
                         />
                         <IconText icon={<BarChartIcon />} text={formatViews(question.views)} />
