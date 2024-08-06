@@ -34,6 +34,7 @@ const Profile: React.FC = () => {
     const [editValue, setEditValue] = useState("");
     const [open, setOpen] = useState(false);
     const [error, setError] = useState("");
+    const [dialogError, setDialogError] = useState("");
 
     const navigate = useNavigate();
 
@@ -44,16 +45,32 @@ const Profile: React.FC = () => {
     };
 
     const handleClose = () => {
+        setDialogError("");
         setOpen(false);
     };
 
     const handleSave = async () => {
-        /*
-        const updatedUser = {
-            ...targetUser,
-            [editField]: editValue,
-        };
-        */
+        // Validation
+        if (editField === "description" && editValue.length > 500) {
+            setDialogError("Description cannot be longer than 500 characters.");
+            return;
+        }
+        if (editField === "education" && editValue.length > 50) {
+            setDialogError("Education cannot be longer than 50 characters.");
+            return;
+        }
+        if (editField === "gender" && editValue.length > 10) {
+            setDialogError("Gender cannot be longer than 10 characters.");
+            return;
+        }
+        if (editField === "hobby" && editValue.length > 50) {
+            setDialogError("Hobby cannot be longer than 50 characters.");
+            return;
+        }
+        if (editField === "age" && (isNaN(Number(editValue)) || Number(editValue) < 0)) {
+            setDialogError("Age must be a positive number.");
+            return;
+        }
 
         if (!loadingUpdateProfile && loadedTargetUser) {
             try {
@@ -63,6 +80,7 @@ const Profile: React.FC = () => {
                 setError("Failed to update, please try again.");
             }
             setOpen(false);
+            setDialogError("");
         }
     };
 
@@ -150,6 +168,8 @@ const Profile: React.FC = () => {
                         variant="standard"
                         value={editValue}
                         onChange={(e) => setEditValue(e.target.value)}
+                        error={!!dialogError}
+                        helperText={dialogError}
                     />
                 </DialogContent>
                 <DialogActions>

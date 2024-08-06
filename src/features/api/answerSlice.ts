@@ -43,7 +43,7 @@ const answerApi = apiSlice.injectEndpoints({
             query: (answer) => ({
                 url: `/NI-api/question/${answer.questionId}/`,
                 method: "PATCH",
-                data: { accepted_answer: answer.accepted ? answer.id : undefined },
+                data: { accepted_answer: answer.accepted ? answer.id : null },
             }),
             invalidatesTags: (result, error, arg) => [
                 { type: "Question", id: arg.questionId },
