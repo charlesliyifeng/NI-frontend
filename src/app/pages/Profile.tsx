@@ -67,7 +67,7 @@ const Profile: React.FC = () => {
             setDialogError("Hobby cannot be longer than 50 characters.");
             return;
         }
-        if (editField === "age" && (isNaN(Number(editValue)) || Number(editValue) < 0)) {
+        if (editField === "age" && (!editValue || isNaN(Number(editValue)) || Number(editValue) <= 0)) {
             setDialogError("Age must be a positive number.");
             return;
         }
